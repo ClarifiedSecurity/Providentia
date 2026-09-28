@@ -30,6 +30,10 @@ class OperatingSystem < ApplicationRecord
     'fa-hdd'
   end
 
+  def self.default_icon
+    'fa-solid fa-server'
+  end
+
   def applied_cpu
     applied_hw[:cpu]
   end
@@ -42,19 +46,29 @@ class OperatingSystem < ApplicationRecord
     applied_hw[:primary_disk_size]
   end
 
-  def to_icon
+  def branded_icon
     case slug
     when /debian/
       'fa-brands fa-debian'
     when /ubuntu/
       'fa-brands fa-ubuntu'
+    when /arch.*linux/
+      'fa-brands fa-arch-linux'
     when /win/
       'fa-brands fa-windows'
     when /linux/
       'fa-brands fa-linux'
-    else
-      'fa-solid fa-server'
+    when /macos/
+      'fa-brands fa-apple'
+    when /freebsd/
+      'fa-brands fa-freebsd'
+    when /network/
+      'fa-solid fa-network-wired'
     end
+  end
+
+  def to_icon
+    (path.reverse.filter_map(&:branded_icon) + [self.class.default_icon]).first
   end
 
   def api_short_name

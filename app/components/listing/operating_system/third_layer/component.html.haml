@@ -1,0 +1,6 @@
+- passed_subtree.each do |operating_system, subtree|
+  .bg-white.dark:bg-gray-600.rounded-lg.p-3.border.border-gray-200.dark:border-gray-700.flex.flex-col.gap-2
+    = link_to operating_system.name, operating_system, class: '-mt-1 font-medium text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200 font-medium text-sm'
+    = render Listing::OperatingSystem::HardwareBoxes::Component.new(operating_system)
+
+    %ul.empty:hidden<= render Listing::OperatingSystem::Component.new(subtree, override_depth: new_override_depth)

@@ -42,6 +42,8 @@ import {
   faLayerGroup,
   faProjectDiagram,
   faNetworkWired,
+  faMicrochip,
+  faMemory,
   faHdd,
   faCode,
   faUsers,
@@ -58,6 +60,9 @@ import {
   faDebian,
   faLinux,
   faWindows,
+  faArchLinux,
+  faApple,
+  faFreebsd,
 } from "@fortawesome/free-brands-svg-icons";
 
 // Make sure this is before any other `fontawesome` API calls
@@ -104,6 +109,8 @@ library.add(
   faLayerGroup,
   faProjectDiagram,
   faNetworkWired,
+  faMicrochip,
+  faMemory,
   faHdd,
   faCode,
   faUsers,
@@ -111,6 +118,9 @@ library.add(
   faLinux,
   faDebian,
   faWindows,
+  faArchLinux,
+  faApple,
+  faFreebsd,
   faServer,
   faDatabase,
   faSlash,

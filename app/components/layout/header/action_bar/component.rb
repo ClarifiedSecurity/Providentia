@@ -34,7 +34,8 @@ class Layout::Header::ActionBar::Component < ApplicationViewComponent
     Network,
     Capability,
     Service,
-    Actor
+    Actor,
+    OperatingSystem
   ].freeze
 
   EDITABLE_CLASSES = [
@@ -42,7 +43,8 @@ class Layout::Header::ActionBar::Component < ApplicationViewComponent
     Network,
     Capability,
     Service,
-    Actor
+    Actor,
+    OperatingSystem
   ].freeze
 
   PREVIEWABLE_CLASSES = [
@@ -136,7 +138,7 @@ class Layout::Header::ActionBar::Component < ApplicationViewComponent
     end
 
     def delete
-      if helpers.allowed_to?(:destroy?, @item) && !@item.is_a?(Exercise)
+      if helpers.allowed_to?(:destroy?, @item) && ![Exercise, OperatingSystem].include?(@item.class)
         Action.new(
           text: 'Delete',
           icon: 'fa-times-circle',
@@ -150,6 +152,8 @@ class Layout::Header::ActionBar::Component < ApplicationViewComponent
       case @item
       when Exercise
         url_for([:edit, exercise])
+      when OperatingSystem
+        url_for([:edit, @item])
       when VirtualMachine, Service
         url_for([exercise, @item])
       else

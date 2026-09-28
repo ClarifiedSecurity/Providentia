@@ -1,0 +1,10 @@
+- passed_subtree.each do |operating_system, subtree|
+  .border-y.last:border-b-0.border-dashed.border-slate-400.bg-mist-50.dark:bg-gray-700.px-3.py-2
+    .flex.items-center.gap-2
+      %i.fa-lg{class: operating_system.to_icon}
+      %h4.font-medium.text-base.flex-2
+        = link_to operating_system.name, operating_system, class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200 font-medium.text-sm'
+
+      .flex-1= render Listing::OperatingSystem::HardwareBoxes::Component.new(operating_system)
+
+    .mt-3.grid.grid-cols-3.gap-3.empty:hidden<= render Listing::OperatingSystem::Component.new(subtree, override_depth: new_override_depth)

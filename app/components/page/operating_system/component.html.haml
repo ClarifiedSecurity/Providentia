@@ -1,0 +1,35 @@
+%article.bg-white.dark:bg-gray-800.shadow.rounded-lg.my-6
+  %header.px-6.py-3
+    %row.flex.gap-1
+      .flex-1
+        - operating_system.ancestors.each do |path|
+          = link_to path do
+            = render Chip::Component.new(text: path.name, icon: path.to_icon, flavor: :orange)
+      .flex-2.flex.items-center.justify-center.gap-1.text-center
+        %h3.text-xl.font-semibold.leading-6.text-gray-900.dark:text-gray-300
+          %i.fa-lg{class: operating_system.to_icon}
+          = operating_system.name
+      .flex-1
+
+  %section.border-t.border-gray-200.dark:border-gray-600.px-6.py-5
+    %h2.text-md.font-bold Resource usage
+    .grid.grid-cols-3.gap-4
+      %div
+        %dt.text-sm.text-gray-500= OperatingSystem.human_attribute_name(:cpu)
+        %dd.mt-1.text-sm.text-gray-900.dark:text-white.mt-0= operating_system.applied_cpu.to_i
+
+      %div
+        %dt.text-sm.text-gray-500= OperatingSystem.human_attribute_name(:ram)
+        %dd.mt-1.text-sm.text-gray-900.dark:text-white.mt-0
+          %span{title: "#{operating_system.applied_ram} GB"}= number_to_human_size operating_system.applied_ram.to_i*1024*1024*1024
+
+      %div
+        %dt.text-sm.text-gray-500 Disk size
+        %dd.mt-1.text-sm.text-gray-900.dark:text-white.mt-0
+          %span{title: "#{operating_system.applied_primary_disk_size} GB"}= number_to_human_size operating_system.applied_primary_disk_size.to_i*1024*1024*1024
+
+- if children.any?
+  %section.bg-white.dark:bg-gray-800.shadow.rounded-lg.flex.flex-col.gap-2.my-6
+    %h2.px-4.pt-3.pb-1.text-xl.font-semibold Descendant operating systems
+    - children.each do |subtree|
+      = render Listing::OperatingSystem::Component.new(subtree, override_depth: 1)

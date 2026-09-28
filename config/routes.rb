@@ -51,7 +51,7 @@ Rails.application.routes.draw do
     resource :clone, only: %i[show create]
   end
 
-  resources :operating_systems, except: %i[edit destroy] do
+  resources :operating_systems, except: %i[destroy] do
     post 'merge', on: :collection
   end
 

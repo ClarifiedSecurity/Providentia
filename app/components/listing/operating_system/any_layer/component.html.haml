@@ -1,0 +1,9 @@
+- passed_subtree.each do |operating_system, subtree|
+  %li.flex.items-center.gap-1
+    = link_to operating_system.name, operating_system, class: 'font-medium text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200 font-medium text-sm flex-1 grow'
+
+    %span.text-xs.opacity-50 CPU: #{operating_system.applied_cpu}
+    %span.text-xs.opacity-50 RAM: #{operating_system.applied_ram}
+    %span.text-xs.opacity-50 DISK: #{operating_system.applied_primary_disk_size}
+
+  %ul.empty:hidden<= render Listing::OperatingSystem::Component.new(subtree, override_depth: new_override_depth)

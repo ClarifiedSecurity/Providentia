@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 class OperatingSystemsController < ApplicationController
-  before_action :get_operating_system, only: %i[show update destroy]
-  before_action :load_arranged_operating_systems, except: %i[destroy]
+  before_action :get_operating_system, only: %i[show edit update]
 
   def index
+    @operating_systems = authorized_scope(OperatingSystem.all).arrange(order: :name)
   end
 
   def new
@@ -24,6 +24,10 @@ class OperatingSystemsController < ApplicationController
   end
 
   def show
+    render Page::OperatingSystem::Component.new(@operating_system), content_type: 'text/html'
+  end
+
+  def edit
     @merge = MergeOsForm.new(source_id: @operating_system.id)
   end
 
@@ -52,10 +56,6 @@ class OperatingSystemsController < ApplicationController
     def get_operating_system
       @operating_system = OperatingSystem.friendly.find(params[:id])
       authorize! @operating_system
-    end
-
-    def load_arranged_operating_systems
-      @operating_systems = OrderedTree.result_for(authorized_scope(OperatingSystem.all))
     end
 
     def operating_system_params

@@ -1,0 +1,9 @@
+- passed_subtree.each do |operating_system, subtree|
+  .bg-white.dark:bg-gray-800.shadow-sm.border.border-gray-200.dark:border-gray-700
+    .flex.items-center.p-3.gap-1
+      %i.fa-xl.w-20{class: operating_system.to_icon}
+      %h3.font-semibold.text-lg
+        = link_to operating_system.name, operating_system, class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200 font-medium.text-sm'
+
+    .flex.flex-col.gap-2.empty:hidden<
+      = render Listing::OperatingSystem::Component.new(subtree)
