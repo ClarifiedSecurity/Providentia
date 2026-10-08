@@ -32,9 +32,6 @@ class Actor < ApplicationRecord
     'fa-building-shield'
   end
 
-  def downcased_name
-    name.downcase
-  end
 
   def initials
     name.split(' ').map(&:first).map(&:upcase).join

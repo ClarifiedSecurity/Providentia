@@ -2,22 +2,16 @@
 
 class OrderedTree < Patterns::Calculation
   private
-    def result
-      build_array(
-        subject
-          .select("#{subject.table_name}.*", "lower(#{subject.table_name}.name)")
-          .order("lower(#{subject.table_name}.name) asc")
-          .arrange
-      )
+    def result = traverse(subtree: query.arrange)
+
+    def traverse(result_set: [], subtree:)
+      Naturally.sort(subtree.keys, by: :downcased_name).each do |key|
+        result_set << key
+        traverse(result_set:, subtree: subtree[key])
+      end
+      result_set
     end
 
-    def build_array(hash)
-      hash.flat_map do |root, subtree|
-        if subtree.empty?
-          root
-        else
-          [root, Naturally.sort(build_array(subtree), by: :downcased_name)].flatten
-        end
-      end
-    end
+    def query = subject
+      .select("#{subject.table_name}.*", "lower(#{subject.table_name}.name) as downcased_name")
 end

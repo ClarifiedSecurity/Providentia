@@ -65,9 +65,6 @@ class OperatingSystem < ApplicationRecord
     super.tr('-', '_')
   end
 
-  def downcased_name
-    name.downcase
-  end
 
   private
     def applied_hw
