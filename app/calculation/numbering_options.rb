@@ -30,7 +30,7 @@ class NumberingOptions < Patterns::Calculation
     end
 
     def available_actors
-      scope = subject.exercise.actors.roots.numbered
+      scope = subject.environment.actors.roots.numbered
       scope = scope.where(id: numbered_networks.map(&:actor).map(&:root_id)) if forced_numbering?
       scope
     end

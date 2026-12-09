@@ -9,7 +9,7 @@ Rails.application.routes.draw do
 
 
   get '/exercises/*path', to: redirect('/environments/%{path}')
-  resources :exercises, path: :environments, only: %i[new create show edit update] do
+  resources :environments, only: %i[new create show edit update] do
     resources :role_bindings, path: :permissions, only: %i[create update destroy]
     resources :actors, only: %i[new create show edit update destroy] do
       resource :child, only: %i[create], controller: :actors
@@ -62,13 +62,13 @@ Rails.application.routes.draw do
 
   get 'docs/:page', to: 'docs#show', as: :docs
 
-  get '/api_preview/:exercise_id/:model/:id', to: 'api_previews#show', as: :global_api_preview
+  get '/api_preview/:environment_id/:model/:id', to: 'api_previews#show', as: :global_api_preview
 
   # API
   namespace :api, defaults: { format: :json } do
     namespace :v3 do
       get '.auth', to: 'authinfo#show'
-      resources :exercises, path: '', only: %i[index show] do
+      resources :environments, path: '', only: %i[index show] do
         resources :networks, only: %i[index]
         resources :services, only: %i[index show]
         resources :capabilities, only: %i[index]

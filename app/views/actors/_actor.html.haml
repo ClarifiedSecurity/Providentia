@@ -6,7 +6,7 @@
         Name and other identity information for this actor
 
     - c.with_main do
-      = simple_form_for([@exercise, actor], html: { class: 'bg-white dark:bg-gray-800', autocomplete: "off", data: @actor.persisted? && { controller: 'model', action: "change->model#update" } }) do |f|
+      = simple_form_for([@environment, actor], html: { class: 'bg-white dark:bg-gray-800', autocomplete: "off", data: @actor.persisted? && { controller: 'model', action: "change->model#update" } }) do |f|
         = f.error_notification
         = f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present?
 
@@ -43,7 +43,7 @@
       - c.with_main do
         = render Layout::ResourceSection::Component.new(header: 'Descendant actors') do |section|
           - section.with_button do
-            = form_with(url: [@exercise, actor, :child], method: :post) do |_form|
+            = form_with(url: [@environment, actor, :child], method: :post) do |_form|
               %button.form-submit-add.text-sm.h-8{type: 'submit'}
                 %i.fas.fa-plus.self-center
                 Add sub-actor
@@ -61,7 +61,7 @@
       - c.with_main do
         = render Layout::ResourceSection::Component.new(header: 'Configuration list') do |section|
           - section.with_button do
-            = form_with(url: [@exercise, actor, :actor_number_configs]) do |_form|
+            = form_with(url: [@environment, actor, :actor_number_configs]) do |_form|
               %button.form-submit-add.text-sm.h-8{type: 'submit'}
                 %i.fas.fa-plus.self-center
                 Add configuration

@@ -8,7 +8,7 @@
       Each network can be associated with one or more domains for name resolution.
 
     %p.mt-1.text-sm.text-gray-600.dark:text-gray-400
-      The suffix of the full domain name is chosen from the list of domains defined in the exercise. The name of the domain is inserted before the suffix and is used to generate the full domain name for the network.
+      The suffix of the full domain name is chosen from the list of domains defined in the environment. The name of the domain is inserted before the suffix and is used to generate the full domain name for the network.
 
     %p.mt-1.text-sm.text-gray-600.dark:text-gray-400
       You can use
@@ -22,7 +22,7 @@
   - c.with_main do
     = render Layout::ResourceSection::Component.new(header: 'Domains') do |section|
       - section.with_button do
-        = form_with(url: [@network.exercise, @network, :domain_bindings]) do |_form|
+        = form_with(url: [@network.environment, @network, :domain_bindings]) do |_form|
           %button.form-submit-add.text-sm.h-8{type: 'submit'}
             %i.fas.fa-plus.self-center
             Add domain

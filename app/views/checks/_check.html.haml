@@ -1,9 +1,9 @@
 = render Modal::Component.new(header: "Configuration map") do |c|
   - c.with_body do
-    = form_with(model: ConfigMapForm.new(check), url: [@exercise, @service, check], id: 'config_map_form') do |form|
+    = form_with(model: ConfigMapForm.new(check), url: [@environment, @service, check], id: 'config_map_form') do |form|
       = form.text_area :config_map_as_yaml, data: {controller: 'editor'}, readonly: !allowed_to?(:update?, check)
 
-  = form_with(model: check, url: [@exercise, @service, check], class: 'py-4 relative', id: dom_id(check), data: { controller: 'model', action: "change->model#update"}) do |f|
+  = form_with(model: check, url: [@environment, @service, check], class: 'py-4 relative', id: dom_id(check), data: { controller: 'model', action: "change->model#update"}) do |f|
     .flex.flex-row.divide-x.divide-dashed.text-center
       = render CheckDirection::Source::Component.new(check:, f:, disabled: !allowed_to?(:update?, check))
 

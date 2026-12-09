@@ -10,7 +10,7 @@ class ServicePolicy < ApplicationPolicy
   end
 
   def show?
-    can_read_exercise?
+    can_read_environment?
   end
 
   def create?
@@ -28,13 +28,13 @@ class ServicePolicy < ApplicationPolicy
   relation_scope do |relation|
     next relation if user.super_admin?
     relation
-      .joins(:exercise)
-      .merge(Exercise.for_user(user))
+      .joins(:environment)
+      .merge(Environment.for_user(user))
       .distinct
   end
 
   private
     def deny_read_only_updates!
-      deny! if exercise.services_read_only
+      deny! if environment.services_read_only
     end
 end

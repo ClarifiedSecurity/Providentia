@@ -3,14 +3,14 @@
 require 'rails_helper'
 
 RSpec.describe 'API v3 specs', type: :request do
-  let(:exercise) { create(:exercise) }
+  let(:environment) { create(:environment) }
 
   let!(:user) { create(:user, api_tokens: [api_token]) }
-  let!(:role_binding) { create(:role_binding, exercise:, user_email: user.email, role: :environment_admin) }
+  let!(:role_binding) { create(:role_binding, environment:, user_email: user.email, role: :environment_admin) }
   let(:api_token) { create(:api_token) }
   let(:headers) { { 'Authorization' => "Token #{api_token.token}" } }
 
-  subject(:do_request) { get "/api/v3/#{exercise.slug}/actors", headers: }
+  subject(:do_request) { get "/api/v3/#{environment.slug}/actors", headers: }
   subject { do_request; response }
 
   it { is_expected.to be_successful }
@@ -19,7 +19,7 @@ RSpec.describe 'API v3 specs', type: :request do
     subject # do request
     expect(response.parsed_body).to have_key('result')
 
-    exercise.actors.each do |actor|
+    environment.actors.each do |actor|
       expect(response.parsed_body['result']).to include(
         {
           id: ActorAPIName.result_for(actor),
@@ -35,7 +35,7 @@ RSpec.describe 'API v3 specs', type: :request do
   end
 
   context 'with numbered actors' do
-    let!(:numbered_actor) { create(:actor, :numbered, exercise:) }
+    let!(:numbered_actor) { create(:actor, :numbered, environment:) }
     let!(:config) {
       create(:actor_number_config,
         actor: numbered_actor,
@@ -77,7 +77,7 @@ RSpec.describe 'API v3 specs', type: :request do
   end
 
   context 'with nested actors' do
-    let!(:child_actor) { create(:actor, parent: exercise.actors.sample, exercise:) }
+    let!(:child_actor) { create(:actor, parent: environment.actors.sample, environment:) }
 
     it { is_expected.to be_successful }
     it 'should list the child actor in response as a tree' do
@@ -152,9 +152,9 @@ RSpec.describe 'API v3 specs', type: :request do
     end
   end
 
-  context 'with headers for a different exercise' do
+  context 'with headers for a different environment' do
     let!(:user) { create(:user, api_tokens: [api_token]) }
-    let!(:role_binding) { create(:role_binding, exercise:, user_email: 'some.random@address', role: :environment_admin) }
+    let!(:role_binding) { create(:role_binding, environment:, user_email: 'some.random@address', role: :environment_admin) }
 
     it { is_expected.to_not be_successful }
 

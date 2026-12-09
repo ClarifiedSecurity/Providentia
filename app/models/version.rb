@@ -12,9 +12,9 @@ class Version < PaperTrail::Version
 
   def full_name
     if item.respond_to? :virtual_machine
-      "#{name} on VM #{item.virtual_machine.name} (#{item.virtual_machine.exercise.abbreviation})"
-    elsif item.respond_to? :exercise
-      "#{name} (#{item.exercise.abbreviation})"
+      "#{name} on VM #{item.virtual_machine.name} (#{item.virtual_machine.environment.abbreviation})"
+    elsif item.respond_to? :environment
+      "#{name} (#{item.environment.abbreviation})"
     else
       name
     end

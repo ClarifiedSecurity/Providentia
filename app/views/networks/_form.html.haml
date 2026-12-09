@@ -1,7 +1,7 @@
 -# frozen_string_literal: true
 
 - data = { controller: 'model', action: "change->model#update" } if @network.persisted?
-= simple_form_for([@network.exercise, @network], html: { autocomplete: "off", data: }) do |f|
+= simple_form_for([@network.environment, @network], html: { autocomplete: "off", data: }) do |f|
   = f.error_notification
   = f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present?
 
@@ -18,7 +18,7 @@
           = f.input :abbreviation
 
         .flex.gap-4
-          .grow= f.association :actor, collection: sorted_tree_options(authorized_scope(@exercise.actors)), input_html: { data: { controller: 'select' } }
+          .grow= f.association :actor, collection: sorted_tree_options(authorized_scope(@environment.actors)), input_html: { data: { controller: 'select' } }
           - if @network.persisted?
             .w-40= f.input :visibility, collection: visibility_modes, include_blank: false, input_html: { data: { controller: 'select' } }
         = f.input :description

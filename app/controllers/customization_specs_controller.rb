@@ -2,7 +2,7 @@
 
 class CustomizationSpecsController < ApplicationController
   include VmPage
-  before_action :get_exercise, :get_virtual_machine
+  before_action :get_environment, :get_virtual_machine
   before_action :preload_form_collections, :preload_services, only: %i[create update]
   before_action :get_customization_spec, only: %i[update destroy]
   before_action :get_and_verify_capability_ids, :get_and_verify_user_id, only: %i[update]
@@ -30,7 +30,7 @@ class CustomizationSpecsController < ApplicationController
 
   private
     def get_virtual_machine
-      @virtual_machine = authorized_scope(@exercise.virtual_machines)
+      @virtual_machine = authorized_scope(@environment.virtual_machines)
         .find(params[:virtual_machine_id])
     end
 
@@ -46,7 +46,7 @@ class CustomizationSpecsController < ApplicationController
     end
 
     def get_and_verify_capability_ids
-      @permitted_capability_ids = authorized_scope(@exercise.capabilities).where(
+      @permitted_capability_ids = authorized_scope(@environment.capabilities).where(
         id: params[:customization_spec].extract!(:capability_ids)[:capability_ids]
       ).pluck(:id)
     end
@@ -54,6 +54,6 @@ class CustomizationSpecsController < ApplicationController
     def get_and_verify_user_id
       @permitted_user = authorized_scope(User.all)
         .join_role_bindings
-        .find_by(role_bindings: { exercise_id: @exercise.id }, id: params[:customization_spec].extract!(:user_id)[:user_id])
+        .find_by(role_bindings: { environment_id: @environment.id }, id: params[:customization_spec].extract!(:user_id)[:user_id])
     end
 end

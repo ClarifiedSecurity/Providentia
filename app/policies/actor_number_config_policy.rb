@@ -8,7 +8,7 @@ class ActorNumberConfigPolicy < ApplicationPolicy
   end
 
   def show?
-    can_read_exercise?
+    can_read_environment?
   end
 
   def create?

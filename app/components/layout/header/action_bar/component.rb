@@ -29,7 +29,7 @@ class Layout::Header::ActionBar::Component < ApplicationViewComponent
   end
 
   ENABLED_CLASSES = [
-    Exercise,
+    Environment,
     VirtualMachine,
     Network,
     Capability,
@@ -39,7 +39,7 @@ class Layout::Header::ActionBar::Component < ApplicationViewComponent
   ].freeze
 
   EDITABLE_CLASSES = [
-    Exercise,
+    Environment,
     Network,
     Capability,
     Service,
@@ -48,7 +48,7 @@ class Layout::Header::ActionBar::Component < ApplicationViewComponent
   ].freeze
 
   PREVIEWABLE_CLASSES = [
-    Exercise,
+    Environment,
     VirtualMachine,
     Network,
     Capability,
@@ -132,13 +132,13 @@ class Layout::Header::ActionBar::Component < ApplicationViewComponent
         url: 'javascript:;',
         modal: Modal.new(
           title: 'API Preview',
-          url: "/api_preview/#{exercise.to_param}/#{@item.class.model_name.singular_route_key}/#{@item.to_param}"
+          url: "/api_preview/#{environment.to_param}/#{@item.class.model_name.singular_route_key}/#{@item.to_param}"
         )
       )
     end
 
     def delete
-      if helpers.allowed_to?(:destroy?, @item) && ![Exercise, OperatingSystem].include?(@item.class)
+      if helpers.allowed_to?(:destroy?, @item) && ![Environment, OperatingSystem].include?(@item.class)
         Action.new(
           text: 'Delete',
           icon: 'fa-times-circle',
@@ -150,23 +150,23 @@ class Layout::Header::ActionBar::Component < ApplicationViewComponent
 
     def edit_url
       case @item
-      when Exercise
-        url_for([:edit, exercise])
+      when Environment
+        url_for([:edit, environment])
       when OperatingSystem
         url_for([:edit, @item])
       when VirtualMachine, Service
-        url_for([exercise, @item])
+        url_for([environment, @item])
       else
-        url_for([:edit, exercise, @item])
+        url_for([:edit, environment, @item])
       end
     end
 
     def destroy_url
       case @item
-      when Exercise
-        url_for(exercise)
+      when Environment
+        url_for(environment)
       else
-        url_for([exercise, @item])
+        url_for([environment, @item])
       end
     end
 end

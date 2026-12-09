@@ -4,14 +4,14 @@ class Actor < ApplicationRecord
   ALLOWED_COLORS = %w(slate amber emerald rose sky orange violet).freeze
 
   extend FriendlyId
-  friendly_id :name, use: [:slugged, :scoped], scope: :exercise
+  friendly_id :name, use: [:slugged, :scoped], scope: :environment
 
   has_ancestry root: :virtual
 
   attribute :default_visibility, :integer # rails bug during migrations
   enum :default_visibility, { public: 1, actor_only: 2  }, prefix: :default_visibility
 
-  belongs_to :exercise, touch: true
+  belongs_to :environment, touch: true
 
   has_many :networks
   has_many :virtual_machines
@@ -26,7 +26,7 @@ class Actor < ApplicationRecord
 
   validates :number, numericality: { only_integer: true, greater_than: 0, allow_blank: true }
 
-  before_save :set_exercise_from_parent
+  before_save :set_environment_from_parent
 
   def self.to_icon
     'fa-building-shield'
@@ -55,8 +55,8 @@ class Actor < ApplicationRecord
   end
 
   private
-    def set_exercise_from_parent
-      return if exercise_id && !parent
-      parent.exercise_id
+    def set_environment_from_parent
+      return if environment_id && !parent
+      parent.environment_id
     end
 end

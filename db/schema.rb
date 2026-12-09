@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_13_084601) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_090000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -25,7 +25,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_13_084601) do
   end
 
   create_table "actors", force: :cascade do |t|
-    t.bigint "exercise_id", null: false
+    t.bigint "environment_id", null: false
     t.string "abbreviation", null: false
     t.string "name", null: false
     t.jsonb "prefs", default: {}
@@ -38,7 +38,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_13_084601) do
     t.string "slug"
     t.virtual "root_id", type: :integer, as: "\nCASE\n    WHEN ((ancestry)::text = ''::text) THEN id\n    ELSE ((substr((ancestry)::text, 1, (strpos((ancestry)::text, '/'::text) - 1)))::integer)::bigint\nEND", stored: true
     t.index ["ancestry"], name: "index_actors_on_ancestry"
-    t.index ["exercise_id"], name: "index_actors_on_exercise_id"
+    t.index ["environment_id"], name: "index_actors_on_environment_id"
     t.index ["root_id"], name: "index_actors_on_root_id"
   end
 
@@ -92,12 +92,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_13_084601) do
     t.string "name", null: false
     t.string "slug", null: false
     t.text "description"
-    t.bigint "exercise_id", null: false
+    t.bigint "environment_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "actor_id"
     t.index ["actor_id"], name: "index_capabilities_on_actor_id"
-    t.index ["exercise_id"], name: "index_capabilities_on_exercise_id"
+    t.index ["environment_id"], name: "index_capabilities_on_environment_id"
   end
 
   create_table "capabilities_customization_specs", id: false, force: :cascade do |t|
@@ -136,14 +136,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_13_084601) do
   end
 
   create_table "credential_sets", force: :cascade do |t|
-    t.bigint "exercise_id", null: false
+    t.bigint "environment_id", null: false
     t.bigint "network_id"
     t.string "name", null: false
     t.string "slug", null: false
     t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["exercise_id"], name: "index_credential_sets_on_exercise_id"
+    t.index ["environment_id"], name: "index_credential_sets_on_environment_id"
     t.index ["network_id"], name: "index_credential_sets_on_network_id"
   end
 
@@ -201,14 +201,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_13_084601) do
   end
 
   create_table "domains", force: :cascade do |t|
-    t.bigint "exercise_id", null: false
+    t.bigint "environment_id", null: false
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["exercise_id"], name: "index_domains_on_exercise_id"
+    t.index ["environment_id"], name: "index_domains_on_environment_id"
   end
 
-  create_table "exercises", force: :cascade do |t|
+  create_table "environments", force: :cascade do |t|
     t.string "name", null: false
     t.string "abbreviation", null: false
     t.datetime "created_at", null: false
@@ -222,8 +222,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_13_084601) do
     t.integer "mode", default: 1, null: false
     t.string "description"
     t.string "local_admin_resource_name"
-    t.index ["abbreviation"], name: "index_exercises_on_abbreviation", unique: true
-    t.index ["slug"], name: "index_exercises_on_slug", unique: true
+    t.index ["abbreviation"], name: "index_environments_on_abbreviation", unique: true
+    t.index ["slug"], name: "index_environments_on_slug", unique: true
   end
 
   create_table "instance_metadata", force: :cascade do |t|
@@ -246,7 +246,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_13_084601) do
   end
 
   create_table "networks", force: :cascade do |t|
-    t.bigint "exercise_id", null: false
+    t.bigint "environment_id", null: false
     t.string "name", null: false
     t.string "abbreviation", null: false
     t.string "cloud_id"
@@ -260,7 +260,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_13_084601) do
     t.bigint "actor_id"
     t.integer "visibility", default: 1
     t.index ["actor_id"], name: "index_networks_on_actor_id"
-    t.index ["exercise_id"], name: "index_networks_on_exercise_id"
+    t.index ["environment_id"], name: "index_networks_on_environment_id"
   end
 
   create_table "operating_systems", force: :cascade do |t|
@@ -281,7 +281,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_13_084601) do
   end
 
   create_table "role_bindings", force: :cascade do |t|
-    t.bigint "exercise_id", null: false
+    t.bigint "environment_id", null: false
     t.bigint "actor_id"
     t.integer "role"
     t.string "user_email"
@@ -289,7 +289,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_13_084601) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["actor_id"], name: "index_role_bindings_on_actor_id"
-    t.index ["exercise_id"], name: "index_role_bindings_on_exercise_id"
+    t.index ["environment_id"], name: "index_role_bindings_on_environment_id"
   end
 
   create_table "service_subjects", force: :cascade do |t|
@@ -302,13 +302,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_13_084601) do
   end
 
   create_table "services", force: :cascade do |t|
-    t.bigint "exercise_id", null: false
+    t.bigint "environment_id", null: false
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "description"
     t.string "slug"
-    t.index ["exercise_id"], name: "index_services_on_exercise_id"
+    t.index ["environment_id"], name: "index_services_on_environment_id"
   end
 
   create_table "services_virtual_machines", id: false, force: :cascade do |t|
@@ -375,7 +375,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_13_084601) do
   end
 
   create_table "virtual_machines", force: :cascade do |t|
-    t.bigint "exercise_id"
+    t.bigint "environment_id"
     t.string "name"
     t.text "description"
     t.datetime "created_at", null: false
@@ -394,43 +394,43 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_13_084601) do
     t.integer "numbered_by_id"
     t.string "numbered_by_type"
     t.index ["actor_id"], name: "index_virtual_machines_on_actor_id"
-    t.index ["exercise_id"], name: "index_virtual_machines_on_exercise_id"
-    t.index ["name", "exercise_id"], name: "index_virtual_machines_on_name_and_exercise_id", unique: true
+    t.index ["environment_id"], name: "index_virtual_machines_on_environment_id"
+    t.index ["name", "environment_id"], name: "index_virtual_machines_on_name_and_environment_id", unique: true
     t.index ["operating_system_id"], name: "index_virtual_machines_on_operating_system_id"
   end
 
   add_foreign_key "actor_number_configs", "actors"
-  add_foreign_key "actors", "exercises"
+  add_foreign_key "actors", "environments"
   add_foreign_key "address_pools", "networks"
   add_foreign_key "addresses", "address_pools"
   add_foreign_key "addresses", "domain_bindings"
   add_foreign_key "addresses", "network_interfaces"
   add_foreign_key "api_tokens", "users"
   add_foreign_key "capabilities", "actors"
-  add_foreign_key "capabilities", "exercises"
+  add_foreign_key "capabilities", "environments"
   add_foreign_key "checks", "services"
   add_foreign_key "credential_bindings", "credential_sets"
   add_foreign_key "credential_bindings", "customization_specs"
-  add_foreign_key "credential_sets", "exercises"
+  add_foreign_key "credential_sets", "environments"
   add_foreign_key "credential_sets", "networks"
   add_foreign_key "credentials", "credential_sets"
   add_foreign_key "customization_specs", "users"
   add_foreign_key "customization_specs", "virtual_machines"
   add_foreign_key "domain_bindings", "domains"
   add_foreign_key "domain_bindings", "networks"
-  add_foreign_key "domains", "exercises"
+  add_foreign_key "domains", "environments"
   add_foreign_key "instance_metadata", "customization_specs"
   add_foreign_key "network_interfaces", "networks"
   add_foreign_key "network_interfaces", "virtual_machines"
   add_foreign_key "networks", "actors"
-  add_foreign_key "networks", "exercises"
+  add_foreign_key "networks", "environments"
   add_foreign_key "role_bindings", "actors"
-  add_foreign_key "role_bindings", "exercises"
+  add_foreign_key "role_bindings", "environments"
   add_foreign_key "service_subjects", "services"
-  add_foreign_key "services", "exercises"
+  add_foreign_key "services", "environments"
   add_foreign_key "taggings", "tags"
   add_foreign_key "virtual_machines", "actors"
-  add_foreign_key "virtual_machines", "exercises"
+  add_foreign_key "virtual_machines", "environments"
   add_foreign_key "virtual_machines", "operating_systems"
   add_foreign_key "virtual_machines", "users", column: "system_owner_id"
 end

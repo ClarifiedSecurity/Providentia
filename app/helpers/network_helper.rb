@@ -4,7 +4,7 @@ module NetworkHelper
   def sorted_used_addresses(network)
     network
       .addresses
-      .includes({ virtual_machine: [:exercise] }, :network)
+      .includes({ virtual_machine: [:environment] }, :network)
       .group_by(&:virtual_machine).map do |vm, addresses|
       [
         vm,

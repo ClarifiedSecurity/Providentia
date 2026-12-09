@@ -3,19 +3,19 @@
 module API
   module V3
     class TagsController < APIController
-      before_action :get_exercise
+      before_action :get_environment
 
       def index
-        render json: { result: TagsPresenter.new(@exercise, spec_scope, vm_scope) }
+        render json: { result: TagsPresenter.new(@environment, spec_scope, vm_scope) }
       end
 
       private
         def spec_scope
-          @spec_scope ||= authorized_scope(@exercise.customization_specs)
+          @spec_scope ||= authorized_scope(@environment.customization_specs)
         end
 
         def vm_scope
-          @vm_scope ||= authorized_scope(@exercise.virtual_machines)
+          @vm_scope ||= authorized_scope(@environment.virtual_machines)
         end
     end
   end

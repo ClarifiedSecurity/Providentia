@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class ActorNumberConfigsController < ApplicationController
-  before_action :get_exercise, :get_actor
+  before_action :get_environment, :get_actor
   before_action :get_config, only: %i[update destroy]
 
   respond_to :turbo_stream
@@ -28,7 +28,7 @@ class ActorNumberConfigsController < ApplicationController
 
   private
     def get_actor
-      @actor = authorized_scope(@exercise.actors).find(params[:actor_id])
+      @actor = authorized_scope(@environment.actors).find(params[:actor_id])
     end
 
     def get_config

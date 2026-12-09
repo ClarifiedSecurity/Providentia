@@ -3,9 +3,9 @@
 require 'rails_helper'
 
 RSpec.describe NetworkInterfacePolicy, type: :policy do
-  let(:exercise) { build(:exercise) }
-  let(:network) { create(:network, exercise:) }
-  let(:virtual_machine) { create(:virtual_machine, exercise:) }
+  let(:environment) { build(:environment) }
+  let(:network) { create(:network, environment:) }
+  let(:virtual_machine) { create(:virtual_machine, environment:) }
 
   let(:user) { create :user }
   let(:record) { create :network_interface, network:, virtual_machine:  }

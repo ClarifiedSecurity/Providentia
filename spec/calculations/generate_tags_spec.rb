@@ -54,7 +54,7 @@ RSpec.describe GenerateTags do
       end
 
       context 'with connection NIC' do
-        let(:network) { create(:network, exercise: vm.exercise) }
+        let(:network) { create(:network, environment: vm.environment) }
         let(:address_pool) { create(:address_pool, network:) }
         let(:nic) { create(:network_interface, network:, virtual_machine: vm) }
         let!(:address) { create(:address, network_interface: nic, connection: true, address_pool:) }
@@ -376,7 +376,7 @@ RSpec.describe GenerateTags do
       before { Current.user = build(:user) }
 
       context 'with admin permissions' do
-        let!(:binding) { create(:role_binding, user_email: Current.user.email, role: :environment_admin, exercise: input.exercise) }
+        let!(:binding) { create(:role_binding, user_email: Current.user.email, role: :environment_admin, environment: input.environment) }
 
         it { is_expected.to eq([
           described_class::ApiTag.new(id: 'custom_some', name: 'Custom tag some', priority: 100),
@@ -386,7 +386,7 @@ RSpec.describe GenerateTags do
       end
 
       context 'with read-only user' do
-        let!(:binding) { create(:role_binding, user_email: Current.user.email, role: :environment_member, exercise: input.exercise) }
+        let!(:binding) { create(:role_binding, user_email: Current.user.email, role: :environment_member, environment: input.environment) }
 
         it { is_expected.to eq([]) }
       end

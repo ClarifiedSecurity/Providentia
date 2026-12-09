@@ -4,19 +4,19 @@ require 'rails_helper'
 
 RSpec.describe CloneEnvironment do
   subject { described_class.result_for(source.id, options) }
-  let(:source) { create(:exercise) }
-  let!(:actor1) { create(:actor, exercise: source, name: 'Root') }
-  let!(:actor2) { create(:actor, exercise: source, name: 'Child', parent: actor1) }
-  let!(:actor3) { create(:actor, exercise: source, name: 'Child2', parent: actor2) }
+  let(:source) { create(:environment) }
+  let!(:actor1) { create(:actor, environment: source, name: 'Root') }
+  let!(:actor2) { create(:actor, environment: source, name: 'Child', parent: actor1) }
+  let!(:actor3) { create(:actor, environment: source, name: 'Child2', parent: actor2) }
   let(:options) {
     {
-      name: 'Cloned exercise',
+      name: 'Cloned environment',
       abbreviation: 'CE'
     }
   }
 
   context 'cloning' do
-    it { is_expected.to be_a(Exercise) }
+    it { is_expected.to be_a(Environment) }
 
     it 'should have new attributes' do
       expect(subject.name).to eq options[:name]
@@ -37,7 +37,7 @@ RSpec.describe CloneEnvironment do
     end
 
     context 'with numbered configuration' do
-      let!(:actor1) { create(:actor, :numbered, exercise: source, name: 'Root') }
+      let!(:actor1) { create(:actor, :numbered, environment: source, name: 'Root') }
       let!(:config) { create(:actor_number_config, actor: actor1, matcher: [1], config_map: { hello: 'world' }) }
 
       it 'should clone numbered config' do
@@ -54,9 +54,9 @@ RSpec.describe CloneEnvironment do
 
   context 'vm' do
     context 'numberable' do
-      let!(:actor1) { create(:actor, :numbered, exercise: source, name: 'Root') }
+      let!(:actor1) { create(:actor, :numbered, environment: source, name: 'Root') }
       let!(:config) { create(:actor_number_config, actor: actor1, matcher: [1], config_map: { hello: 'world' }) }
-      let!(:source_vm) { create(:virtual_machine, exercise: source, actor: actor2, numbered_by: config) }
+      let!(:source_vm) { create(:virtual_machine, environment: source, actor: actor2, numbered_by: config) }
 
       it 'should clone vm with correct numberable config and actor' do
         new_vm = subject.virtual_machines.reload.find_by(name: source_vm.name)
@@ -70,10 +70,10 @@ RSpec.describe CloneEnvironment do
   end
 
   context 'services' do
-    let!(:virtual_machine) { create(:virtual_machine, exercise: source, actor: source.actors.sample) }
+    let!(:virtual_machine) { create(:virtual_machine, environment: source, actor: source.actors.sample) }
     let!(:customization_spec) { create(:customization_spec, virtual_machine:) }
 
-    let!(:service) { create(:service, exercise: source) }
+    let!(:service) { create(:service, environment: source) }
     let!(:service_subject) {
       create(:service_subject, service:, match_conditions: [ServiceSubjectMatchCondition.new(
         matcher_type: 'CustomizationSpec', matcher_id: customization_spec.id

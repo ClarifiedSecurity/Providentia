@@ -1,7 +1,7 @@
 = render Layout::ResourceSection::Component.new(header: 'Service subjects') do |section|
   - if allowed_to?(:create?, ServiceSubject.new(service: @service))
     - section.with_button do
-      = form_with(url: [@service.exercise, @service, :service_subjects]) do |_form|
+      = form_with(url: [@service.environment, @service, :service_subjects]) do |_form|
         %button.form-submit-add.text-sm.h-8{type: 'submit'}
           %i.fas.fa-plus.self-center
           Add subject

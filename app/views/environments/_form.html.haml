@@ -1,10 +1,10 @@
 -# frozen_string_literal: true
 
-= simple_form_for(@exercise, html: { autocomplete: "off" }) do |f|
+= simple_form_for(@environment, html: { autocomplete: "off" }) do |f|
   = f.error_notification
   = f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present?
 
-  %fieldset{disabled: !allowed_to?(:update?, @exercise)}
+  %fieldset{disabled: !allowed_to?(:update?, @environment)}
     = render Layout::TwoColumn::Component.new do |c|
       - c.with_description do
         %h3.text-lg.leading-6.text-gray-900.dark:text-gray-50 Identity
@@ -19,11 +19,11 @@
 
           = f.input :description, as: :text, input_html: { data: { controller: "textarea-autogrow" } }
 
-          - if @exercise.persisted? && allowed_to?(:update?, @exercise)
+          - if @environment.persisted? && allowed_to?(:update?, @environment)
             .flex
               .shrink.flex.flex-col.gap-1
-                = render Form::Toggle::Component.new(f, field: :services_read_only, disabled: !allowed_to?(:update?, @exercise))
+                = render Form::Toggle::Component.new(f, field: :services_read_only, disabled: !allowed_to?(:update?, @environment))
 
-        - if allowed_to?(:update?, @exercise)
+        - if allowed_to?(:update?, @environment)
           .px-4.py-3.bg-slate-200.dark:bg-gray-500.text-right.sm:px-6
             = f.button :submit, 'Save', class: 'form-submit'

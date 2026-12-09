@@ -3,7 +3,7 @@
 module API
   module V3
     class InstancesController < APIController
-      before_action :get_exercise, :authorize_spec, :validate_id, :validate_params
+      before_action :get_environment, :authorize_spec, :validate_id, :validate_params
 
       def update
         datum = spec.instance_metadata.where(instance: params[:id]).first_or_create
@@ -24,7 +24,7 @@ module API
 
       private
         def spec
-          @spec ||= authorized_scope(@exercise.customization_specs)
+          @spec ||= authorized_scope(@environment.customization_specs)
             .for_api
             .friendly.find(params[:customization_spec_id])
         end

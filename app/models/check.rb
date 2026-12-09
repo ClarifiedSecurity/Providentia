@@ -8,7 +8,7 @@ class Check < ApplicationRecord
   belongs_to :service, touch: true
   belongs_to :source, polymorphic: true
   belongs_to :destination, polymorphic: true
-  has_one :exercise, through: :service
+  has_one :environment, through: :service
 
   enum :protocol, Protocols.to_enum_hash, prefix: :protocol
   enum :ip_family, { v4v6: 0, v4: 1, v6: 2  }, prefix: :ip_family

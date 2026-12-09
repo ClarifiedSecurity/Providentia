@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class ChecksController < ApplicationController
-  before_action :get_exercise, :get_service
+  before_action :get_environment, :get_service
   before_action :get_check, only: %i[update destroy]
   include ServicePage
 
@@ -40,7 +40,7 @@ class ChecksController < ApplicationController
     end
 
     def get_service
-      @service = authorized_scope(@exercise.services)
+      @service = authorized_scope(@environment.services)
         .includes(:service_subjects)
         .friendly
         .find(params[:service_id])

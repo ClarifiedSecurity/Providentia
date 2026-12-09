@@ -6,7 +6,7 @@ RSpec.describe ServiceSubject do
   context 'spec cache' do
     subject { create(:service_subject, service:) }
     let(:service) { create(:service) }
-    let(:virtual_machine) { create(:virtual_machine, exercise: service.exercise) }
+    let(:virtual_machine) { create(:virtual_machine, environment: service.environment) }
 
     it 'should set correct cache when matcher condition added' do
       service.service_subjects.reload
@@ -28,7 +28,7 @@ RSpec.describe ServiceSubject do
         )])
       }
 
-      let(:virtual_machine2) { create(:virtual_machine, exercise: service.exercise) }
+      let(:virtual_machine2) { create(:virtual_machine, environment: service.environment) }
 
       it 'should update cache when changing matcher id' do
         subject.match_conditions[0].matcher_id = virtual_machine2.host_spec.id
@@ -90,38 +90,38 @@ RSpec.describe ServiceSubject do
     let(:os2) { create(:operating_system) }
     let(:os3) { create(:operating_system) }
 
-    let(:actor) { create(:actor, exercise: service.exercise) }
-    let(:actor3) { create(:actor, exercise: service.exercise) }
+    let(:actor) { create(:actor, environment: service.environment) }
+    let(:actor3) { create(:actor, environment: service.environment) }
 
     let!(:virtual_machine1) {
       create(:virtual_machine,
-        exercise: service.exercise,
+        environment: service.environment,
         host_spec: spec1,
         actor:,
         operating_system: os1
       )
     }
-    let!(:nic1) { create(:network_interface, virtual_machine: virtual_machine1, network: create(:network, exercise: service.exercise), egress: true) }
+    let!(:nic1) { create(:network_interface, virtual_machine: virtual_machine1, network: create(:network, environment: service.environment), egress: true) }
     let(:spec1) { create(:customization_spec, tag_list: 'tag1') }
-    let(:capability1) { create(:capability, actors: [actor], exercise: service.exercise) }
+    let(:capability1) { create(:capability, actors: [actor], environment: service.environment) }
     before { spec1.capabilities << capability1 }
 
 
     let!(:virtual_machine2) {
       create(:virtual_machine,
-        exercise: service.exercise,
+        environment: service.environment,
         host_spec: spec2,
         actor:,
         operating_system: os2
       )
     }
-    let!(:nic2) { create(:network_interface, virtual_machine: virtual_machine2, network: create(:network, exercise: service.exercise), egress: true) }
+    let!(:nic2) { create(:network_interface, virtual_machine: virtual_machine2, network: create(:network, environment: service.environment), egress: true) }
     let(:spec2) { create(:customization_spec, tag_list: 'tag1') }
     before { spec2.capabilities << capability1 }
 
     let!(:virtual_machine3) {
       create(:virtual_machine,
-        exercise: service.exercise,
+        environment: service.environment,
         host_spec: spec3,
         actor: actor3,
         operating_system: os1
@@ -129,7 +129,7 @@ RSpec.describe ServiceSubject do
     }
     let!(:nic3) { create(:network_interface, virtual_machine: virtual_machine3, network: nic1.network, egress: true) }
     let(:spec3) { create(:customization_spec, tag_list: 'tag3') }
-    let(:capability3) { create(:capability, actors: [actor3], exercise: service.exercise) }
+    let(:capability3) { create(:capability, actors: [actor3], environment: service.environment) }
     before { spec3.capabilities << capability3 }
 
     let(:actor_matcher) { ServiceSubjectMatchCondition.new(matcher_type: 'Actor', matcher_id: actor.id.to_s) }

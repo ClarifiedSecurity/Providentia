@@ -15,7 +15,7 @@ class NetworkInterfaceForm::Component < ApplicationViewComponent
   private
     def network_collection_scope
       @network_collection_scope ||= helpers
-        .authorized_scope(network_interface.exercise.networks)
+        .authorized_scope(network_interface.environment.networks)
         .order(:name)
         .includes(:actor)
     end

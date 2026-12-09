@@ -7,7 +7,7 @@
   %section.grid.grid-cols-23.gap-x-4.mb-2
     - @latest_stuff.each do |host|
       %article.col-span-4.bg-white.rounded-md.shadow.dark:bg-gray-800.p-4.flex.flex-col.items-center.justify-center
-        = link_to [host.exercise, host], class: 'text-lg font-bold' do
+        = link_to [host.environment, host], class: 'text-lg font-bold' do
           = render Avatar::Actor::Component.new(host.actor)
           - if host.name.size > 20
             = host.name.truncate(17)
@@ -15,7 +15,7 @@
             = host.name
         %span.text-sm
           in
-          = host.exercise.name
+          = host.environment.name
         %span.text-xs
           updated
           = time_ago_in_words host.updated_at
@@ -29,39 +29,39 @@
 
 
 
-- if @my_exercises.any?
+- if @my_environments.any?
   %section.mb-10
     %h2.text-lg.py-2.font-semibold.opacity-75 You have been granted access to the following environments
     .grid.grid-cols-3.gap-4.justify-items-stretch
-      = render partial: 'environments/environment_card', collection: @my_exercises, as: :environment
+      = render partial: 'environments/environment_card', collection: @my_environments, as: :environment
 
-- if allowed_to?(:create?, :exercise)
+- if allowed_to?(:create?, :environment)
   %section.mb-10
     %h2.text-lg.font-semibold.opacity-75 You are allowed to create new environments
     %p.text-md.opacity-80
       These start out as personal playgrounds, but you can ask to share them with others.
-      = link_to "Get started on new environment", [:new, :exercise], class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200'
+      = link_to "Get started on new environment", [:new, :environment], class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200'
 
-- if @other_exercises.any?
+- if @other_environments.any?
   %h2.text-lg.font-semibold.opacity-75 You do not have explicit access to these environments
   %p.text-md.opacity-80
     As Providentia administrator, you can still manage these environments.
   .grid.grid-cols-4.gap-6.justify-items-stretch.mt-4.pb-10
-    = render partial: 'environments/environment_card_small', collection: @other_exercises, as: :environment
+    = render partial: 'environments/environment_card_small', collection: @other_environments, as: :environment
 
-- if allowed_to?(:list_archived?, :exercise)
+- if allowed_to?(:list_archived?, :environment)
   - if params[:archived]
-    - if @archived_exercises.any?
+    - if @archived_environments.any?
       %h1.text-xl.py-2.font-medium Archived environments
       .grid.grid-cols-4.gap-6.justify-items-stretch.pb-10
-        = render partial: 'environments/environment_card_small', collection: @archived_exercises, as: :environment
+        = render partial: 'environments/environment_card_small', collection: @archived_environments, as: :environment
   - else
     .text-center= link_to 'Show archived', root_path(archived: true), class: 'form-submit h-10'
 
 
-- if @my_exercises.empty? && @other_exercises.empty?
-  = render Listing::Empty::Component.new(klass: Exercise) do
-    - if allowed_to?(:create?, :exercise)
+- if @my_environments.empty? && @other_environments.empty?
+  = render Listing::Empty::Component.new(klass: Environment) do
+    - if allowed_to?(:create?, :environment)
       Ask to be added or
-      = link_to "create a new environment", [:new, :exercise], class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200'
+      = link_to "create a new environment", [:new, :environment], class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200'
       for yourself!

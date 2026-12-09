@@ -2,7 +2,7 @@
 
 class NetworkInterfacesController < ApplicationController
   include VmPage
-  before_action :get_exercise, :get_virtual_machine
+  before_action :get_environment, :get_virtual_machine
   before_action :preload_form_collections, :preload_services
   before_action :get_network_interface, only: %i[destroy update]
   before_action :get_and_verify_submitted_network, only: %i[create update]
@@ -38,7 +38,7 @@ class NetworkInterfacesController < ApplicationController
     end
 
     def get_virtual_machine
-      @virtual_machine = @exercise.virtual_machines.find(params[:virtual_machine_id])
+      @virtual_machine = @environment.virtual_machines.find(params[:virtual_machine_id])
       authorize! @virtual_machine, to: :show?
     end
 
@@ -48,7 +48,7 @@ class NetworkInterfacesController < ApplicationController
     end
 
     def get_and_verify_submitted_network
-      @submitted_network = authorized_scope(@exercise.networks).find_by(
+      @submitted_network = authorized_scope(@environment.networks).find_by(
         id: params[:network_interface].extract!(:network_id)[:network_id]
       )
     end

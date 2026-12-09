@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class CredentialsController < ApplicationController
-  before_action :get_exercise, :get_credential_set
+  before_action :get_environment, :get_credential_set
   before_action :get_credential, only: %i[show update destroy]
 
   respond_to :turbo_stream
@@ -57,7 +57,7 @@ class CredentialsController < ApplicationController
 
   private
     def get_credential_set
-      @credential_set = authorized_scope(@exercise.credential_sets).friendly.find(params[:credential_set_id])
+      @credential_set = authorized_scope(@environment.credential_sets).friendly.find(params[:credential_set_id])
     end
 
     def get_credential

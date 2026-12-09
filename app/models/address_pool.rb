@@ -6,7 +6,7 @@ class AddressPool < ApplicationRecord
   friendly_id :slug_candidates, use: [:slugged, :scoped], scope: :network
 
   belongs_to :network, touch: true
-  has_one :exercise, through: :network
+  has_one :environment, through: :network
   has_many :addresses
 
   enum :ip_family, { v4: 1, v6: 2 }, prefix: :ip, default: 'v4'

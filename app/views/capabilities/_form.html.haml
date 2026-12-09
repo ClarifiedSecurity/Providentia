@@ -1,7 +1,7 @@
 -# frozen_string_literal: true
 
 - data = { controller: 'model', action: "change->model#update" } if @capability.persisted?
-= simple_form_for([@capability.exercise, @capability], html: { autocomplete: "off", data: }) do |f|
+= simple_form_for([@capability.environment, @capability], html: { autocomplete: "off", data: }) do |f|
   = f.error_notification
   = f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present?
 
@@ -15,7 +15,7 @@
       .px-4.py-5.bg-white.dark:bg-gray-800.space-y-6.sm:p-6
         .grid.grid-cols-6.gap-6
           .col-span-2= f.input :name
-          .col-span-2= f.association :actors, collection: sorted_tree_options(authorized_scope(@exercise.actors)), input_html: { data: { controller: 'select' } }
+          .col-span-2= f.association :actors, collection: sorted_tree_options(authorized_scope(@environment.actors)), input_html: { data: { controller: 'select' } }
           - if f.object.persisted?
             .col-span-2
               %div

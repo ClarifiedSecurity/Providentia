@@ -3,7 +3,7 @@
 module API
   module V3
     class CredentialSetsController < APIController
-      before_action :get_exercise
+      before_action :get_environment
 
       def index
         render json: {
@@ -13,7 +13,7 @@ module API
 
       private
         def scope
-          authorized_scope(@exercise.credential_sets)
+          authorized_scope(@environment.credential_sets)
         end
     end
   end

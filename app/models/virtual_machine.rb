@@ -9,7 +9,7 @@ class VirtualMachine < ApplicationRecord
   attribute :visibility, :integer # rails bug during migrations
   enum :visibility, { public: 1, actor_only: 2  }, prefix: :visibility
 
-  belongs_to :exercise
+  belongs_to :environment
   belongs_to :actor
   belongs_to :operating_system, optional: true
   belongs_to :system_owner, class_name: 'User', inverse_of: :owned_systems, optional: true
@@ -41,7 +41,7 @@ class VirtualMachine < ApplicationRecord
       .group(:id)
   }
 
-  validates :name, uniqueness: { scope: :exercise }, presence: true, length: { minimum: 1, maximum: 63 }, hostname: true
+  validates :name, uniqueness: { scope: :environment }, presence: true, length: { minimum: 1, maximum: 63 }, hostname: true
   validates :ram, numericality: true, inclusion: 1..2000, allow_blank: true
   validates :cpu, numericality: { only_integer: true }, inclusion: 1..100, allow_blank: true
   validates :custom_instance_count, numericality: { only_integer: true, greater_than_or_equal_to: 1 }, allow_blank: true
@@ -59,7 +59,7 @@ class VirtualMachine < ApplicationRecord
   end
 
   def vm_name
-    "#{exercise.abbreviation}_#{actor.abbreviation}_#{name}".downcase
+    "#{environment.abbreviation}_#{actor.abbreviation}_#{name}".downcase
   end
 
   def numbered_actor

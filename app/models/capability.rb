@@ -3,13 +3,13 @@
 class Capability < ApplicationRecord
   extend FriendlyId
 
-  belongs_to :exercise, touch: true
+  belongs_to :environment, touch: true
   has_and_belongs_to_many :customization_specs
   has_and_belongs_to_many :actors, touch: true
 
-  validates :name, uniqueness: { scope: :exercise }, presence: true
+  validates :name, uniqueness: { scope: :environment }, presence: true
 
-  friendly_id :name, use: [:slugged, :scoped], scope: :exercise
+  friendly_id :name, use: [:slugged, :scoped], scope: :environment
 
   def self.to_icon
     'fa-layer-group'

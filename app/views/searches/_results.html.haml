@@ -9,5 +9,5 @@
             %i.fa.mr-2{class: result.class.to_icon}
             %span
               = result.respond_to?(:name) ? result.name : result.id
-              - if result.respond_to?(:exercise)
-                = "(#{result.exercise.name})"
+              - if result.respond_to?(:environment)
+                = "(#{result.environment.name})"

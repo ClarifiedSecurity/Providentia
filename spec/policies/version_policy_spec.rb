@@ -4,7 +4,7 @@ require 'rails_helper'
 
 RSpec.describe VersionPolicy, type: :policy do
   let(:user) { build :user }
-  let(:record) { create(:exercise).versions.first }
+  let(:record) { create(:environment).versions.first }
   let(:context) { { user: } }
 
   describe_rule :index? do

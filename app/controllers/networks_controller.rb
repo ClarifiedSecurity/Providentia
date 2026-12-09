@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
 class NetworksController < ApplicationController
-  before_action :get_exercise
+  before_action :get_environment
   before_action :get_network, only: %i[show edit update destroy]
 
   def index
-    @networks = authorized_scope(@exercise.networks)
+    @networks = authorized_scope(@environment.networks)
       .joins(:actor)
       .includes({ actor: [:root] }, :address_pools, { domain_bindings: [:domain] })
       .select('networks.*')
@@ -15,16 +15,16 @@ class NetworksController < ApplicationController
   end
 
   def new
-    @network = @exercise.networks.build
+    @network = @environment.networks.build
     authorize! @network
   end
 
   def create
-    @network = @exercise.networks.build(network_params)
+    @network = @environment.networks.build(network_params)
     authorize! @network
 
     if @network.save
-      redirect_to [:edit, @network.exercise, @network], notice: 'Network was successfully created.'
+      redirect_to [:edit, @network.environment, @network], notice: 'Network was successfully created.'
     else
       render :new, status: 400
     end
@@ -44,9 +44,9 @@ class NetworksController < ApplicationController
 
   def destroy
     if @network.destroy
-      redirect_to [@exercise, :networks], notice: 'Network was successfully destroyed.'
+      redirect_to [@environment, :networks], notice: 'Network was successfully destroyed.'
     else
-      redirect_to [@exercise, :networks], flash: { error: @network.errors.full_messages.join(', ') }
+      redirect_to [@environment, :networks], flash: { error: @network.errors.full_messages.join(', ') }
     end
   end
 
@@ -58,7 +58,7 @@ class NetworksController < ApplicationController
     end
 
     def get_network
-      @network = @exercise.networks.friendly.find(params[:id])
+      @network = @environment.networks.friendly.find(params[:id])
       authorize! @network
     end
 
@@ -76,7 +76,7 @@ class NetworksController < ApplicationController
 
     def regular_update
       if @network.update network_params
-        redirect_to [:edit, @network.exercise, @network], notice: 'Network was successfully updated.'
+        redirect_to [:edit, @network.environment, @network], notice: 'Network was successfully updated.'
       else
         @form = ConfigMapForm.new(@network)
         render :edit, status: 400

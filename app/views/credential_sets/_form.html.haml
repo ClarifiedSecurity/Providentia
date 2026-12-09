@@ -1,7 +1,7 @@
 -# frozen_string_literal: true
 
 - data = { controller: 'model', action: "change->model#update" } if @credential_set.persisted?
-= simple_form_for([@credential_set.exercise, @credential_set], html: { autocomplete: "off", data: }) do |f|
+= simple_form_for([@credential_set.environment, @credential_set], html: { autocomplete: "off", data: }) do |f|
   = f.error_notification
   = f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present?
 
@@ -27,7 +27,7 @@
                 = f.object.class.human_attribute_name(:network_id)
                 = link_to 'javascript:;', class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200', data: { action: "click->dialog#open" } do
                   %i.fas.fa-circle-question
-              = f.collection_select :network_id, authorized_scope(@exercise.networks).order(:name), :id, :name, {include_blank: true}, data: { controller: 'select' }
+              = f.collection_select :network_id, authorized_scope(@environment.networks).order(:name), :id, :name, {include_blank: true}, data: { controller: 'select' }
 
           - if @credential_set.network
             .grid.grid-cols-2.gap-4.mt-3

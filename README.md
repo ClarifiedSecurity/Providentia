@@ -49,19 +49,19 @@ cd providentia && docker compose up
 
 **Providentia**:
 
-On first boot, a sample environment is created for you - "Test exercise" along with users with varied permissions. The setup mimics a typical cyber-defense actor pattern and creates users with varied permissions:
+On first boot, a sample environment is created for you - "Test Environment" along with users with varied permissions. The setup mimics a typical cyber-defense actor pattern and creates users with varied permissions:
 
-| Username              | Password   | Permissions                                                                                         |
-| --------------------- | ---------- | --------------------------------------------------------------------------------------------------- |
-| providentia.noaccess  | Password1! | Cannot login.                                                                                       |
-| providentia.admin     | Password1! | Superadmin, has access to everything.                                                               |
-| providentia.teadmin   | Password1! | Access to Test Exercise as environment administrator (all permissions).                             |
-| providentia.rt        | Password1! | Access to Test Exercise as RT member (can see public machines, can see and alter RT VMs).           |
-| providentia.dev       | Password1! | Access to Test Exercise as GT member (can see public machines, can see and alter infra and bt VMs). |
-| providentia.bt        | Password1! | Access to Test Exercise as BT member (can see public machines, can see BT VMs).                     |
-| providentia.personal1 | Password1! | Can login, cannot see any environments, can create personal environments.                           |
-| providentia.personal2 | Password1! | Can login, cannot see any environments, can create personal environments.                           |
-| providentia.personal3 | Password1! | Can login, cannot see any environments, can create personal environments.                           |
+| Username              | Password   | Permissions                                                                                            |
+| --------------------- | ---------- | ------------------------------------------------------------------------------------------------------ |
+| providentia.noaccess  | Password1! | Cannot login.                                                                                          |
+| providentia.admin     | Password1! | Superadmin, has access to everything.                                                                  |
+| providentia.teadmin   | Password1! | Access to Test Environment as environment administrator (all permissions).                             |
+| providentia.rt        | Password1! | Access to Test Environment as RT member (can see public machines, can see and alter RT VMs).           |
+| providentia.dev       | Password1! | Access to Test Environment as GT member (can see public machines, can see and alter infra and bt VMs). |
+| providentia.bt        | Password1! | Access to Test Environment as BT member (can see public machines, can see BT VMs).                     |
+| providentia.personal1 | Password1! | Can login, cannot see any environments, can create personal environments.                              |
+| providentia.personal2 | Password1! | Can login, cannot see any environments, can create personal environments.                              |
+| providentia.personal3 | Password1! | Can login, cannot see any environments, can create personal environments.                              |
 
 ## Deploying
 

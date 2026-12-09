@@ -11,8 +11,8 @@ class User < ApplicationRecord
   scope :join_role_bindings, ->() {
     joins('inner join role_bindings on users.resources ? role_bindings.user_resource or users.email = role_bindings.user_email')
   }
-  scope :in_exercise, ->(exercise) {
-    join_role_bindings.where(role_bindings: { exercise_id: exercise })
+  scope :in_environment, ->(environment) {
+    join_role_bindings.where(role_bindings: { environment_id: environment })
   }
 
   def self.from_external(uid:, email:, resources:, extra_fields: {})
@@ -36,7 +36,7 @@ class User < ApplicationRecord
       .upcase
   end
 
-  def accessible_exercises
+  def accessible_environments
     permissions.except('admin').tap do |hash|
       hash.default = []
     end

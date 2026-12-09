@@ -1,7 +1,7 @@
 %article.p-2[address]
-  = form_with(model: @address_form || AddressForm.new(address), url: [address.exercise, address.virtual_machine, address.network_interface, address], class: 'hidden', id: dom_id(address, :secondary)) do
+  = form_with(model: @address_form || AddressForm.new(address), url: [address.environment, address.virtual_machine, address.network_interface, address], class: 'hidden', id: dom_id(address, :secondary)) do
     &nbsp;
-  = form_with(model: @address_form || AddressForm.new(address), url: [address.exercise, address.virtual_machine, address.network_interface, address], class: 'group', data: { action: "change->model#update"}) do |form|
+  = form_with(model: @address_form || AddressForm.new(address), url: [address.environment, address.virtual_machine, address.network_interface, address], class: 'group', data: { action: "change->model#update"}) do |form|
     %fieldset{disabled:}
       %address-grid
         %ip-family

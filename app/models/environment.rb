@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Exercise < ApplicationRecord
+class Environment < ApplicationRecord
   extend FriendlyId
   friendly_id :abbreviation, use: :slugged
   has_paper_trail
@@ -28,7 +28,7 @@ class Exercise < ApplicationRecord
   scope :active, -> { where(archived: false) }
   scope :search, ->(query) {
     columns = %w{
-      exercises.name exercises.abbreviation
+      environments.name environments.abbreviation
       actors.name actors.abbreviation
     }
     left_outer_joins(:actors)

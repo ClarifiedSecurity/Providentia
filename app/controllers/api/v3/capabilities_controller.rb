@@ -3,10 +3,10 @@
 module API
   module V3
     class CapabilitiesController < APIController
-      before_action :get_exercise
+      before_action :get_environment
 
       def index
-        capabilities = authorized_scope(@exercise.capabilities)
+        capabilities = authorized_scope(@environment.capabilities)
         render json: {
           result: capabilities.map { |capability| CapabilityPresenter.new(capability) }
         }

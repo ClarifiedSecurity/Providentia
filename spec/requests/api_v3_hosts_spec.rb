@@ -3,15 +3,15 @@
 require 'rails_helper'
 
 RSpec.describe 'API v3 hosts', type: :request do
-  let(:exercise) { create(:exercise) }
+  let(:environment) { create(:environment) }
 
   let!(:user) { create(:user, api_tokens: [api_token]) }
-  let!(:role_binding) { create(:role_binding, exercise:, user_email: user.email, role: :environment_admin) }
+  let!(:role_binding) { create(:role_binding, environment:, user_email: user.email, role: :environment_admin) }
   let(:api_token) { create(:api_token) }
   let(:headers) { { 'Accept' => 'application/json', 'Authorization' => "Token #{api_token.token}" } }
 
   context 'metadata update' do
-    let!(:virtual_machine) { create(:virtual_machine, exercise:, actor: exercise.actors.sample) }
+    let!(:virtual_machine) { create(:virtual_machine, environment:, actor: environment.actors.sample) }
     let(:presenter) { API::V3::InstancePresenter.new(virtual_machine.host_spec) }
     let(:instance_id) { presenter.send(:id) }
     let(:headers) {
@@ -28,7 +28,7 @@ RSpec.describe 'API v3 hosts', type: :request do
         number: 2
       }
     }
-    let(:url) { "/api/v3/#{exercise.slug}/hosts/#{virtual_machine.host_spec.slug}/instances/#{instance_id}/" }
+    let(:url) { "/api/v3/#{environment.slug}/hosts/#{virtual_machine.host_spec.slug}/instances/#{instance_id}/" }
     let(:request_method) { :put }
 
     subject(:do_request) {
@@ -39,13 +39,13 @@ RSpec.describe 'API v3 hosts', type: :request do
     let!(:existing_meta) { create(:instance_metadatum, instance: instance_id, customization_spec: virtual_machine.host_spec, metadata: { 'my' => 'stuff' }) }
 
     context 'invalid urls - spec cannot be found' do
-      let(:url) { "/api/v3/#{exercise.slug}/hosts/randomness/instances/#{instance_id}/" }
+      let(:url) { "/api/v3/#{environment.slug}/hosts/randomness/instances/#{instance_id}/" }
 
       it { is_expected.to have_http_status 404 }
     end
 
     context 'invalid urls - instance cannot be found' do
-      let(:url) { "/api/v3/#{exercise.slug}/hosts/#{virtual_machine.host_spec.slug}/instances/randominstance/" }
+      let(:url) { "/api/v3/#{environment.slug}/hosts/#{virtual_machine.host_spec.slug}/instances/randominstance/" }
 
       it { is_expected.to have_http_status 404 }
     end

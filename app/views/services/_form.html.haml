@@ -1,4 +1,4 @@
-= form_with(model: [@service.exercise, @service], html: { autocomplete: "off", disabled: !allowed_to?(:update?, @service) }, data: { controller: 'model', action: "change->model#update"}) do |f|
+= form_with(model: [@service.environment, @service], html: { autocomplete: "off", disabled: !allowed_to?(:update?, @service) }, data: { controller: 'model', action: "change->model#update"}) do |f|
   .space-y-6
     .flex.flex-row.flex-wrap.gap-x-4.gap-y-2
       .grow

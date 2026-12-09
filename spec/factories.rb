@@ -12,11 +12,11 @@ FactoryBot.define do
   factory :domain do
     name { Faker::Internet.domain_name }
 
-    exercise
+    environment
   end
 
   factory :role_binding do
-    exercise { nil }
+    environment { nil }
     actor { nil }
     role { 1 }
     user_email { 'MyString' }
@@ -42,8 +42,8 @@ FactoryBot.define do
   factory :capability do
     sequence(:name) { |n| "Capability #{n}" }
     sequence(:slug) { |n| "capability#{n}" }
-    actors { [exercise.actors.sample] }
-    exercise
+    actors { [environment.actors.sample] }
+    environment
   end
 
   factory :address do
@@ -59,10 +59,10 @@ FactoryBot.define do
     network_address { '1.2.3.0/24' }
   end
 
-  factory :exercise do
+  factory :environment do
     name { 'Crocked Fields' }
     abbreviation { Faker::Alphanumeric.alpha(number: 5) }
-    actors { build_list(:actor, 2, exercise: instance) }
+    actors { build_list(:actor, 2, environment: instance) }
   end
 
   factory :virtual_machine do
@@ -70,7 +70,7 @@ FactoryBot.define do
     association :system_owner, factory: :user
     actor
     operating_system
-    exercise
+    environment
   end
 
   factory :operating_system do
@@ -85,7 +85,7 @@ FactoryBot.define do
   factory :actor do
     name { Faker::Company.department }
     abbreviation { name.dasherize }
-    exercise
+    environment
 
     trait :numbered do
       number { 3 }
@@ -99,9 +99,9 @@ FactoryBot.define do
   factory :network do
     name { Faker::Internet.domain_name }
     abbreviation { Faker::Alphanumeric.alpha(number: 5) }
-    actor { exercise.actors.sample }
+    actor { environment.actors.sample }
     domain_bindings { [build(:domain_binding, network: instance)] }
-    exercise
+    environment
   end
 
   factory :network_interface do
@@ -119,7 +119,7 @@ FactoryBot.define do
   end
 
   factory :service do
-    exercise
+    environment
     name { 'Some service' }
   end
 
@@ -145,7 +145,7 @@ FactoryBot.define do
   end
 
   factory :credential_set do
-    exercise
+    environment
     name { 'MyString' }
   end
 

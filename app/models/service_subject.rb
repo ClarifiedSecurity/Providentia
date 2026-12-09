@@ -8,7 +8,7 @@ class ServiceSubject < ApplicationRecord
   has_paper_trail
 
   belongs_to :service, touch: true
-  has_one :exercise, through: :service
+  has_one :environment, through: :service
 
   attribute :match_conditions, ActiveModelListType.new(ServiceSubjectMatchCondition)
 
@@ -36,7 +36,7 @@ class ServiceSubject < ApplicationRecord
 
   def matched_spec_ids
     return [] unless match_conditions.any?
-    match_conditions.reduce(exercise.customization_specs.scope) do |scope, condition|
+    match_conditions.reduce(environment.customization_specs.scope) do |scope, condition|
       case condition.attributes
       in matcher_type: 'CustomizationSpec', invert: '1', matcher_id: String
         scope.where.not(id: condition.matcher_id)

@@ -1,5 +1,5 @@
 %article.px-4.py-2{id: dom_id(actor,'sub')}
-  = form_with(model: actor, method: :patch, url: [@exercise, actor], data: { controller: 'model', action: "change->model#update" }) do |form|
+  = form_with(model: actor, method: :patch, url: [@environment, actor], data: { controller: 'model', action: "change->model#update" }) do |form|
     .flex.grow.gap-x-2.place-items-center
       = form.label :name, class: 'font-bold text-gray-700 dark:text-gray-200 text-right basis-1/6'
       = form.text_field :name, class: 'form-input mb-1 basis-1/3'

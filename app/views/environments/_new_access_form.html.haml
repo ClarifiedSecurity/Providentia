@@ -1,7 +1,7 @@
-= simple_form_for(@access_form, url: [@exercise, :role_bindings], html: { autocomplete: "off", data: { controller: 'accessform', action: 'change->accessform#toggleActors'} }) do |form|
+= simple_form_for(@access_form, url: [@environment, :role_bindings], html: { autocomplete: "off", data: { controller: 'accessform', action: 'change->accessform#toggleActors'} }) do |form|
   %fieldset.grid.grid-cols-2.gap-2
     = form.input :role, collection: roles_for_select, include_blank: false, input_html: { data: { controller: 'select', accessform_target: 'roleselector' } }
-    = form.input :actor_id, collection: sorted_tree_options(authorized_scope(@exercise.actors.roots)), include_blank: true, input_html: { data: { controller: 'select' } }, wrapper_html: { class: 'hidden', data: { accessform_target: 'actorblock' }}
+    = form.input :actor_id, collection: sorted_tree_options(authorized_scope(@environment.actors.roots)), include_blank: true, input_html: { data: { controller: 'select' } }, wrapper_html: { class: 'hidden', data: { accessform_target: 'actorblock' }}
 
   %fieldset.mt-6.grid.grid-cols-2.gap-2
     %div

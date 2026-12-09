@@ -29,7 +29,7 @@ class Page::Environment::Component < ApplicationViewComponent
     end
 
     def asset_count(asset)
-      scope = authorized_scope(asset.where(exercise: environment))
+      scope = authorized_scope(asset.where(environment: environment))
       Rails.cache.fetch([environment.cache_key_with_version, scope.cache_key_with_version, 'count']) do
         scope.count
       end
@@ -48,6 +48,6 @@ class Page::Environment::Component < ApplicationViewComponent
     end
 
     def resource_usage
-      ExerciseResourceUsage.result_for(exercise)
+      EnvironmentResourceUsage.result_for(environment)
     end
 end

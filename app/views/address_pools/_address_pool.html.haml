@@ -1,7 +1,7 @@
 .px-4.py-5.sm:p-6[address_pool]
-  = form_with(model: AddressPoolForm.new(address_pool), url: [address_pool.exercise, address_pool.network, address_pool], class: 'hidden', id: dom_id(address_pool, :secondary)) do
+  = form_with(model: AddressPoolForm.new(address_pool), url: [address_pool.environment, address_pool.network, address_pool], class: 'hidden', id: dom_id(address_pool, :secondary)) do
     &nbsp;
-  = form_with(model: AddressPoolForm.new(address_pool), url: [address_pool.exercise, address_pool.network, address_pool], data: { controller: 'model', action: "change->model#update"}) do |form|
+  = form_with(model: AddressPoolForm.new(address_pool), url: [address_pool.environment, address_pool.network, address_pool], data: { controller: 'model', action: "change->model#update"}) do |form|
     .flex.flex-row.flex-wrap.gap-x-4.gap-y-2
       %div
         = form.label :name, class: 'block font-bold text-gray-700 dark:text-gray-200'

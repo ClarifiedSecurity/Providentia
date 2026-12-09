@@ -21,7 +21,7 @@ class CustomizationSpec < ApplicationRecord
           :operating_system,
           :host_spec,
           { connection_nic: [:network] },
-          :exercise
+          :environment
         ]
       },
       :capabilities_customizationspecs,
@@ -31,7 +31,7 @@ class CustomizationSpec < ApplicationRecord
 
   belongs_to :virtual_machine, touch: true
   belongs_to :user
-  has_one :exercise, through: :virtual_machine
+  has_one :environment, through: :virtual_machine
   has_and_belongs_to_many :capabilities,
     after_add: :invalidate_capability_cache, after_remove: :invalidate_capability_cache
   has_many :instance_metadata, dependent: :destroy
@@ -78,8 +78,8 @@ class CustomizationSpec < ApplicationRecord
   end
 
   def tenant_id
-    raise 'No exercise!' unless exercise
-    "exercise_#{exercise.id}"
+    raise 'No environment!' unless environment
+    "environment_#{environment.id}"
   end
 
   private

@@ -1,6 +1,6 @@
 %li.py-4{id: dom_id(network_interface)}
   .flex.gap-3.group.relative
-    = form_with(model: [network_interface.exercise, network_interface.virtual_machine, network_interface], class: 'flex-auto', data: { controller: 'model', action: "change->model#update"}) do |form|
+    = form_with(model: [network_interface.environment, network_interface.virtual_machine, network_interface], class: 'flex-auto', data: { controller: 'model', action: "change->model#update"}) do |form|
       %fieldset.flex.gap-6{disabled:}
         .flex-auto
           = form.label :network_id, class: 'block font-bold text-gray-700 dark:text-gray-200', for: "#{dom_id(network_interface)}_network"
@@ -19,7 +19,7 @@
             = render Form::Toggle::Component.new(form, field: :egress, disabled:)
 
     - if network_interface.persisted?
-      = form_with(url: [network_interface.exercise, network_interface.virtual_machine, network_interface], method: :delete, class: 'opacity-0 group-hover:opacity-100 transition-opacity absolute top-0 right-0 h-6 w-6 text-right', data: { turbo_confirm: 'Are you sure?' }) do |form|
+      = form_with(url: [network_interface.environment, network_interface.virtual_machine, network_interface], method: :delete, class: 'opacity-0 group-hover:opacity-100 transition-opacity absolute top-0 right-0 h-6 w-6 text-right', data: { turbo_confirm: 'Are you sure?' }) do |form|
         %button{type: 'submit'}
           %i.fas.fa-times-circle.text-red-500
 
@@ -29,7 +29,7 @@
 
       - if !disabled && network_interface.persisted?
         .grow.text-right.space-x-2
-          = form_with(url: [network_interface.exercise, network_interface.virtual_machine, network_interface, network_interface.addresses.build]) do |form|
+          = form_with(url: [network_interface.environment, network_interface.virtual_machine, network_interface, network_interface.addresses.build]) do |form|
             %button.form-submit-add.text-sm{type: 'submit'}
               %i.fas.fa-plus.self-center
               Add address

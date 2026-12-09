@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class VirtualMachinesController < ApplicationController
-  before_action :get_exercise
+  before_action :get_environment
   before_action :get_virtual_machine, only: %i[update destroy]
   before_action :get_virtual_machine_for_show, only: %i[show]
   before_action :get_and_verify_submitted_actor, only: %i[create update]
@@ -12,7 +12,7 @@ class VirtualMachinesController < ApplicationController
   respond_to :turbo_stream
 
   def index
-    @virtual_machines = authorized_scope(@exercise.virtual_machines)
+    @virtual_machines = authorized_scope(@environment.virtual_machines)
       .includes({ customization_specs: [:capabilities, :tags] })
       .includes({ connection_nic: { addresses: [:address_pool] } })
       .preload(
@@ -27,12 +27,12 @@ class VirtualMachinesController < ApplicationController
   end
 
   def new
-    @virtual_machine = @exercise.virtual_machines.build
+    @virtual_machine = @environment.virtual_machines.build
     authorize! @virtual_machine
   end
 
   def create
-    @virtual_machine = @exercise.virtual_machines.build(
+    @virtual_machine = @environment.virtual_machines.build(
       params.require(:virtual_machine).permit(:name)
     )
     @virtual_machine.actor = @submitted_actor
@@ -40,7 +40,7 @@ class VirtualMachinesController < ApplicationController
     authorize! @virtual_machine
 
     if @virtual_machine.save
-      redirect_to [@exercise, @virtual_machine], notice: 'Virtual machine was successfully created.'
+      redirect_to [@environment, @virtual_machine], notice: 'Virtual machine was successfully created.'
     else
       render :new, status: 400
     end
@@ -52,7 +52,7 @@ class VirtualMachinesController < ApplicationController
   end
 
   def address_preview
-    @virtual_machine ||= @exercise
+    @virtual_machine ||= @environment
       .virtual_machines
       .find(params[:id])
 
@@ -73,26 +73,26 @@ class VirtualMachinesController < ApplicationController
     @virtual_machine.destroy
     respond_to do |format|
       format.turbo_stream
-      format.html { redirect_to [@exercise, :virtual_machines], notice: 'Virtual machine was successfully destroyed.' }
+      format.html { redirect_to [@environment, :virtual_machines], notice: 'Virtual machine was successfully destroyed.' }
     end
   end
 
   private
     def get_virtual_machine
-      @virtual_machine = @exercise.virtual_machines.find(params[:id])
+      @virtual_machine = @environment.virtual_machines.find(params[:id])
       authorize! @virtual_machine
     end
 
     def get_virtual_machine_for_show
-      @virtual_machine ||= @exercise
+      @virtual_machine ||= @environment
         .virtual_machines
         .includes(
             :actor,
             :operating_system,
             :numbered_by,
             :connection_nic,
-            customization_specs: [:exercise],
-            networks: [:exercise],
+            customization_specs: [:environment],
+            networks: [:environment],
             network_interfaces: [{ network: [:actor] }]
           )
         .find(params[:id])
@@ -100,7 +100,7 @@ class VirtualMachinesController < ApplicationController
 
     def filter_by_actor
       return unless params[:actor].present?
-      @filter_actor = authorized_scope(@exercise.actors).find_by(abbreviation: params[:actor])
+      @filter_actor = authorized_scope(@environment.actors).find_by(abbreviation: params[:actor])
       filterable = params[:only].present? ? @filter_actor : @filter_actor.subtree
       @virtual_machines = @virtual_machines.where(actor: filterable)
     end
@@ -127,7 +127,7 @@ class VirtualMachinesController < ApplicationController
     end
 
     def get_and_verify_submitted_actor
-      @submitted_actor = authorized_scope(@exercise.actors, as: :vm_dev).find_by(
+      @submitted_actor = authorized_scope(@environment.actors, as: :vm_dev).find_by(
         id: params[:virtual_machine].extract!(:actor_id)[:actor_id]
       )
     end

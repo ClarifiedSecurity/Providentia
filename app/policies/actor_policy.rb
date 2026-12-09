@@ -4,7 +4,7 @@ class ActorPolicy < ApplicationPolicy
   include EnvironmentAssociatedPolicy
 
   def show?
-    can_read_exercise?
+    can_read_environment?
   end
 
   def create?
@@ -23,8 +23,8 @@ class ActorPolicy < ApplicationPolicy
     next relation if user.super_admin?
     relation
       .distinct
-      .joins(:exercise)
-      .merge(Exercise.for_user(user))
+      .joins(:environment)
+      .merge(Environment.for_user(user))
   end
 
   relation_scope(:vm_dev) do |relation|
@@ -33,11 +33,11 @@ class ActorPolicy < ApplicationPolicy
       id: RoleBinding.for_user(user).where(role: :actor_dev).pluck(:actor_id)
     ).flat_map(&:subtree_ids)
 
-    is_env_role = Actor.arel_table[:exercise_id].eq(RoleBinding.arel_table[:exercise_id])
+    is_env_role = Actor.arel_table[:environment_id].eq(RoleBinding.arel_table[:environment_id])
     actor_admin = is_env_role.and(RoleBinding.arel_table[:role].in([:environment_admin]))
     relation
-      .joins(:exercise)
-      .merge(Exercise.for_user(user))
+      .joins(:environment)
+      .merge(Environment.for_user(user))
       .where(
         Actor.arel_table[:id].in(developer_actors)
         .or(actor_admin)

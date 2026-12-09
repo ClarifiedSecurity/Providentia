@@ -4,15 +4,15 @@ module EnvironmentAssociatedPolicy
   extend ActiveSupport::Concern
 
   included do
-    pre_check :allow_exercise_admins!
+    pre_check :allow_environment_admins!
   end
 
   private
-    def allow_exercise_admins!
+    def allow_environment_admins!
       allow! if has_env_role? 'environment_admin'
     end
 
-    def can_read_exercise?
-      allowed_to?(:show?, exercise)
+    def can_read_environment?
+      allowed_to?(:show?, environment)
     end
 end

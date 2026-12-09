@@ -14,17 +14,17 @@ module ApplicationHelper
 
     case model
     when AddressPool
-      [model.exercise, model.network]
+      [model.environment, model.network]
     when NetworkInterface, Address, CustomizationSpec
-      [model.exercise, model.virtual_machine]
+      [model.environment, model.virtual_machine]
     when Credential
-      [model.credential_set.exercise, model.credential_set]
-    when Exercise, OperatingSystem
+      [model.credential_set.environment, model.credential_set]
+    when Environment, OperatingSystem
       [model]
     when Check, ServiceSubject
-      [model.exercise, model.service]
+      [model.environment, model.service]
     else
-      [model.exercise, model]
+      [model.environment, model]
     end
   end
 
@@ -92,17 +92,17 @@ module ApplicationHelper
   def subject_selector_scope(match_condition)
     scope = case match_condition.matcher_type
             when 'CustomizationSpec'
-              @exercise.customization_specs
+              @environment.customization_specs
             when 'Capability'
-              @exercise.capabilities
+              @environment.capabilities
             when 'Actor'
-              @exercise.actors
+              @environment.actors
             when 'OperatingSystem'
               OperatingSystem.all
             when 'Network'
-              @exercise.networks
+              @environment.networks
             when 'ActsAsTaggableOn::Tagging'
-              return ActsAsTaggableOn::Tag.for_tenant("exercise_#{@exercise.id}").map { |tag| [tag.name] }
+              return ActsAsTaggableOn::Tag.for_tenant("environment_#{@environment.id}").map { |tag| [tag.name] }
             when 'SpecMode'
               return CustomizationSpec.modes.keys.map { |it| [it.humanize, it] }
             else

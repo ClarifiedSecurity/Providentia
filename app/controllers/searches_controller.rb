@@ -7,19 +7,19 @@ class SearchesController < ApplicationController
     if params[:query].present?
       @results = [
         authorized_scope(VirtualMachine.all)
-          .joins(:exercise)
-          .merge(Exercise.active)
+          .joins(:environment)
+          .merge(Environment.active)
           .search(params[:query])
           .limit(5),
         authorized_scope(Network.all)
-          .joins(:exercise)
-          .merge(Exercise.active)
+          .joins(:environment)
+          .merge(Environment.active)
           .search(params[:query])
           .limit(5),
         authorized_scope(OperatingSystem.all)
           .search(params[:query])
           .limit(5),
-        authorized_scope(Exercise.all)
+        authorized_scope(Environment.all)
           .active
           .search(params[:query])
           .limit(5),

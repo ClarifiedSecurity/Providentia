@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class RoleBinding < ApplicationRecord
-  belongs_to :exercise
+  belongs_to :environment
   belongs_to :actor, optional: true
 
   enum :role, {
@@ -20,6 +20,6 @@ class RoleBinding < ApplicationRecord
 
   scope :for_environment, ->(environment) {
     where(actor_id: environment.actor_ids).
-      or(where(exercise: environment))
+      or(where(environment: environment))
   }
 end

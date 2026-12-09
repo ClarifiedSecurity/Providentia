@@ -10,7 +10,7 @@ class Address < ApplicationRecord
   has_one :network, through: :network_interface
   has_one :actor, through: :network
 
-  delegate :exercise, to: :network
+  delegate :environment, to: :network
 
   enum :mode, {
     ipv4_static: 1,

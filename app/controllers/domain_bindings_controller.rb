@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class DomainBindingsController < ApplicationController
-  before_action :get_exercise, :get_network
+  before_action :get_environment, :get_network
   before_action :get_domain, only: %i[update]
   before_action :get_domain_binding, only: %i[update destroy]
 
@@ -29,7 +29,7 @@ class DomainBindingsController < ApplicationController
     end
 
     def get_network
-      @network = authorized_scope(@exercise.networks).friendly.find(params[:network_id])
+      @network = authorized_scope(@environment.networks).friendly.find(params[:network_id])
       authorize! @network, to: :show?
     end
 
@@ -39,7 +39,7 @@ class DomainBindingsController < ApplicationController
     end
 
     def domain_scope(by: :id)
-      authorized_scope(@exercise.domains).find_by(
+      authorized_scope(@environment.domains).find_by(
         Hash[by, params[:domain_binding][:domain_id]]
       ).tap do |d|
         authorize! d, to: :show? if d
@@ -47,12 +47,12 @@ class DomainBindingsController < ApplicationController
     end
 
     def default_domain
-      @exercise.domains.first
+      @environment.domains.first
     end
 
     def create_domain_new_by_name
       return if params.dig(:domain_binding, :domain_id).blank?
-      @exercise.domains.build(name: params[:domain_binding][:domain_id]).tap do |domain|
+      @environment.domains.build(name: params[:domain_binding][:domain_id]).tap do |domain|
         authorize! domain, to: :create?
         domain.save
       end

@@ -7,12 +7,12 @@
 
     - @services.each do |service|
       - c.with_table_row(classes: ['group']) do
-        %td.px-6.py-4= link_to service.name, [@exercise, service], class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200'
+        %td.px-6.py-4= link_to service.name, [@environment, service], class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200'
         %td.px-6.py-4.space-y-3
-          - specs = authorized_scope(@exercise.customization_specs).order(:name).limit(4).where(id: service.cached_spec_ids)
+          - specs = authorized_scope(@environment.customization_specs).order(:name).limit(4).where(id: service.cached_spec_ids)
           - cache([service.cache_key_with_version, specs.cache_key_with_version, 'index_fragnment']) do
             - specs[0..2].each do |spec|
-              = link_to spec.name, exercise_virtual_machine_path(@exercise, spec.virtual_machine_id), class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200'
+              = link_to spec.name, environment_virtual_machine_path(@environment, spec.virtual_machine_id), class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200'
             - if specs.size == 4
               \…
         %td.px-6.py-4.space-y-2
@@ -21,7 +21,7 @@
 
         %td.px-6.py-4.whitespace-nowrap.text-right.opacity-0.group-hover:opacity-100.transition-opacity
           - if allowed_to?(:destroy?, service)
-            = link_to [@exercise, service], data: { turbo_method: 'delete', turbo_confirm: 'Are you sure?' } do
+            = link_to [@environment, service], data: { turbo_method: 'delete', turbo_confirm: 'Are you sure?' } do
               %i.fas.fa-times-circle.text-red-600
 - else
   = render Listing::Empty::Component.new(klass: Service)

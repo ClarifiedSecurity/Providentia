@@ -17,7 +17,7 @@ class Layout::Header::Component < ApplicationViewComponent
     def breadcrumb_items
       [].tap do |items|
         items << :root
-        items << exercise if exercise&.persisted?
+        items << environment if environment&.persisted?
         if CrumbableControllers.include?(controller_name)
           items << controller_class
           items << controller_item if CrumbableActions.include?(action_name)

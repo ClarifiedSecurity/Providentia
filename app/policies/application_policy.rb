@@ -9,12 +9,12 @@ class ApplicationPolicy < ActionPolicy::Base
       allow! if user.super_admin?
     end
 
-    def exercise
-      record.exercise
+    def environment
+      record.environment
     end
 
     def environment_roles
-      @environment_roles ||= Set.new(exercise.role_bindings.for_user(user).pluck(:role))
+      @environment_roles ||= Set.new(environment.role_bindings.for_user(user).pluck(:role))
     end
 
     def has_env_role?(lookup)
@@ -22,7 +22,7 @@ class ApplicationPolicy < ActionPolicy::Base
     end
 
     def actor_roles
-      @actor_roles ||= Set.new(RoleBinding.for_user(user).where(exercise:, actor_id: record.actor&.root_id).pluck(:role))
+      @actor_roles ||= Set.new(RoleBinding.for_user(user).where(environment:, actor_id: record.actor&.root_id).pluck(:role))
     end
 
     def accessible_through_actor_role?

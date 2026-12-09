@@ -1,10 +1,10 @@
 .px-4.py-5.sm:p-6[actor_number_config]
   = render Modal::Component.new(header: "Configuration map") do |c|
     - c.with_body do
-      = form_with(model: ConfigMapForm.new(actor_number_config), url: [@exercise, actor_number_config.actor, actor_number_config], id: dom_id(actor_number_config, 'config_map_form'), data: { controller: 'model', action: "change->model#update"}) do |form|
+      = form_with(model: ConfigMapForm.new(actor_number_config), url: [@environment, actor_number_config.actor, actor_number_config], id: dom_id(actor_number_config, 'config_map_form'), data: { controller: 'model', action: "change->model#update"}) do |form|
         = form.text_area :config_map_as_yaml, data: {controller: 'editor'}
 
-    = form_with(model: actor_number_config, url: [@exercise, actor_number_config.actor, actor_number_config], data: { controller: 'model', action: "change->model#update"}) do |form|
+    = form_with(model: actor_number_config, url: [@environment, actor_number_config.actor, actor_number_config], data: { controller: 'model', action: "change->model#update"}) do |form|
       .flex.flex-row.flex-wrap.gap-x-4.gap-y-2.relative
         .grow
           = form.label :name, class: 'block font-bold text-gray-700 dark:text-gray-200'

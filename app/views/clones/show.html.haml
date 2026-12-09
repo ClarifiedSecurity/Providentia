@@ -1,12 +1,12 @@
 -# frozen_string_literal: true
 
 - content_for(:heading) do
-  %i.fas.mr-2.mt-1{class: Exercise.to_icon}
+  %i.fas.mr-2.mt-1{class: Environment.to_icon}
   Cloning environment
-  = @exercise.name
+  = @environment.name
 
-= simple_form_for(@clone, url: exercise_clone_path(@exercise), html: { autocomplete: "off" }) do |f|
-  = f.input :exercise_id, as: :hidden
+= simple_form_for(@clone, url: environment_clone_path(@environment), html: { autocomplete: "off" }) do |f|
+  = f.input :environment_id, as: :hidden
 
   .flex.flex-row.gap-8
     .bg-white.dark:bg-gray-800.shadow.p-3.flex-1.rounded

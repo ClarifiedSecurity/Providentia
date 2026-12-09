@@ -46,7 +46,7 @@ module API
         def cache_key
           [
             'apiv3',
-            vm.exercise.cache_key_with_version,
+            vm.environment.cache_key_with_version,
             vm.operating_system&.path&.cache_key_with_version,
             vm.cache_key_with_version,
             spec.cache_key_with_version,

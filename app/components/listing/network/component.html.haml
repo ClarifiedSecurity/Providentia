@@ -12,7 +12,7 @@
       - if show_actor_column?
         %td.pl-3.py-2.text-center.text-xs= render Chip::Actor::Component.new(network.actor, text: network.actor.abbreviation)
       %td.px-3.py-2.flex.flex-col
-        = link_to network.name, [network.exercise, network], class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200'
+        = link_to network.name, [network.environment, network], class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200'
         %small.opacity-70= network.abbreviation
 
       %td.px-3.py-2.whitespace-nowrap.text-sm
@@ -38,7 +38,7 @@
 
       %td.px-6.py-4.whitespace-nowrap.text-right.opacity-0.group-hover:opacity-100.transition-opacity
         - if allowed_to?(:destroy?, network)
-          = link_to [network.exercise, network], data: { turbo_method: 'delete', turbo_confirm: 'Are you sure?' } do
+          = link_to [network.environment, network], data: { turbo_method: 'delete', turbo_confirm: 'Are you sure?' } do
             %i.fas.fa-times-circle.text-red-600
 
   - if networks.empty?

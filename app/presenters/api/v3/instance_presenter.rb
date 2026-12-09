@@ -72,7 +72,7 @@ module API
         end
 
         def vm_name
-          substitute("#{vm.exercise.abbreviation}_#{primary_generator.generator.fqdn}").downcase
+          substitute("#{vm.environment.abbreviation}_#{primary_generator.generator.fqdn}").downcase
         end
 
         def hostname_sequence_suffix
@@ -240,7 +240,8 @@ module API
             {
               id: check_name,
               budget_id: "#{team_unique_id}_#{check_name}",
-              exercise_unique_id: "#{id}_#{check_name}"
+              exercise_unique_id: "#{id}_#{check_name}", # keep the old until migrated
+              environment_unique_id: "#{id}_#{check_name}"
             }
           end
         end

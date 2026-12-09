@@ -27,13 +27,13 @@ class Layout::Header::Breadcrumb::Component < ApplicationViewComponent
       case [breadcrumb_item, breadcrumb_item.to_s]
       in [:root, *]
         root_path
-      in [Exercise, *]
-        exercise_path(breadcrumb_item)
+      in [Environment, *]
+        environment_path(breadcrumb_item)
       in [ActiveRecord::Base, *]
-        polymorphic_path([exercise, breadcrumb_item])
+        polymorphic_path([environment, breadcrumb_item])
       in [Class, 'Actor']
       in [Class, *]
-        polymorphic_path([exercise, breadcrumb_item.model_name.plural.to_sym])
+        polymorphic_path([environment, breadcrumb_item.model_name.plural.to_sym])
       end
     end
 
@@ -60,7 +60,7 @@ class Layout::Header::Breadcrumb::Component < ApplicationViewComponent
     def content
       return if root?
       case breadcrumb_item
-      when Exercise
+      when Environment
         breadcrumb_item.name
       when Class
         breadcrumb_item.model_name.human(count: 2).capitalize
@@ -77,8 +77,8 @@ class Layout::Header::Breadcrumb::Component < ApplicationViewComponent
         end
 
       in [Class, *]
-        if helpers.allowed_to?(:create?, breadcrumb_item.new(exercise:))
-          url_for([:new, exercise, breadcrumb_item.model_name.singular.to_sym])
+        if helpers.allowed_to?(:create?, breadcrumb_item.new(environment:))
+          url_for([:new, environment, breadcrumb_item.model_name.singular.to_sym])
         end
       else
       end
@@ -87,13 +87,13 @@ class Layout::Header::Breadcrumb::Component < ApplicationViewComponent
     def dropdown
       return @dropdown if defined?(@dropdown)
       @dropdown = case [breadcrumb_item, breadcrumb_item.to_s]
-      in [Exercise, *]
+      in [Environment, *]
         Dropdown.new(
-          recents: helpers.authorized_scope(Exercise.all).order(updated_at: :desc).limit(4).map do |exercise|
-            DropdownItem.new(name: exercise.name, url: exercise_path(exercise))
+          recents: helpers.authorized_scope(Environment.all).order(updated_at: :desc).limit(4).map do |environment|
+            DropdownItem.new(name: environment.name, url: environment_path(environment))
           end,
-          add_action: if helpers.allowed_to?(:create?, :exercise)
-                        url_for([:new, :exercise])
+          add_action: if helpers.allowed_to?(:create?, :environment)
+                        url_for([:new, :environment])
                       end
         )
       in [Class, 'OperatingSystem']
@@ -105,18 +105,18 @@ class Layout::Header::Breadcrumb::Component < ApplicationViewComponent
       in [Class, *]
         Dropdown.new(
           recents: helpers
-            .authorized_scope(breadcrumb_item.where(exercise:))
+            .authorized_scope(breadcrumb_item.where(environment:))
             .order(updated_at: :desc)
             .limit(4)
             .map do |item|
-              DropdownItem.new(name: item.name, url: polymorphic_path([exercise, item]))
+              DropdownItem.new(name: item.name, url: polymorphic_path([environment, item]))
             end
         )
       else
       end
     end
 
-    def exercise
-      controller.instance_variable_get('@exercise')
+    def environment
+      controller.instance_variable_get('@environment')
     end
 end

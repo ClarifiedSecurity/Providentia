@@ -22,7 +22,7 @@ module VmCacheBuster
     end
 
     def update_specs(ids)
-      exercise.customization_specs.where(id: ids).touch_all
+      environment.customization_specs.where(id: ids).touch_all
     end
 
     def get_service

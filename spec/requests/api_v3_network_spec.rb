@@ -3,15 +3,15 @@
 require 'rails_helper'
 
 RSpec.describe 'API v3 networks', type: :request do
-  let(:exercise) { create(:exercise) }
-  let!(:networks) { create_list(:network, 2, exercise:) }
+  let(:environment) { create(:environment) }
+  let!(:networks) { create_list(:network, 2, environment:) }
 
   let!(:user) { create(:user, api_tokens: [api_token]) }
-  let!(:role_binding) { create(:role_binding, exercise:, user_email: user.email, role: :environment_admin) }
+  let!(:role_binding) { create(:role_binding, environment:, user_email: user.email, role: :environment_admin) }
   let(:api_token) { create(:api_token) }
   let(:headers) { { 'Authorization' => "Token #{api_token.token}" } }
 
-  before { get "/api/v3/#{exercise.slug}/networks", headers: }
+  before { get "/api/v3/#{environment.slug}/networks", headers: }
 
   it 'lists all networks' do
     expect(response).to be_successful
@@ -40,8 +40,8 @@ RSpec.describe 'API v3 networks', type: :request do
   end
 
   context 'with numbered network' do
-    let!(:numbered_actor) { create(:actor, :numbered, exercise:) }
-    let!(:networks) { [create(:network, exercise:, actor: numbered_actor, cloud_id: 'hello{{ actor_nr }}')] }
+    let!(:numbered_actor) { create(:actor, :numbered, environment:) }
+    let!(:networks) { [create(:network, environment:, actor: numbered_actor, cloud_id: 'hello{{ actor_nr }}')] }
 
     it 'should list network with numbered instances' do
       expect(response).to be_successful
@@ -97,9 +97,9 @@ RSpec.describe 'API v3 networks', type: :request do
     end
   end
 
-  context 'with headers for a different exercise' do
+  context 'with headers for a different environment' do
     let!(:user) { create(:user, api_tokens: [api_token]) }
-    let!(:role_binding) { create(:role_binding, exercise:, user_email: 'some.random@address.here') }
+    let!(:role_binding) { create(:role_binding, environment:, user_email: 'some.random@address.here') }
 
     it 'should return 404' do
       expect(response).to_not be_successful

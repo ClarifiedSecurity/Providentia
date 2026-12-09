@@ -4,7 +4,7 @@ class DomainBindingPolicy < ApplicationPolicy
   include EnvironmentAssociatedPolicy
 
   def show?
-    can_read_exercise?
+    can_read_environment?
   end
 
   def create?
@@ -23,12 +23,12 @@ class DomainBindingPolicy < ApplicationPolicy
     next relation if user.super_admin?
     relation
       .distinct
-      .joins(network: [:exercise])
-      .merge(Exercise.for_user(user))
+      .joins(network: [:environment])
+      .merge(Environment.for_user(user))
   end
 
   private
-    def exercise
-      record.network.exercise
+    def environment
+      record.network.environment
     end
 end

@@ -21,7 +21,7 @@ en:
       actor:
         one: actor
         other: actors
-      exercise:
+      environment:
         one: environment
         other: environments
       api_token:
@@ -60,10 +60,10 @@ en:
             numbered_by:
               incoherent_numbering: would result in numbering incoherence
     attributes:
-      exercise:
+      environment:
         dev_resource_name: SSO resource name for GT access
         dev_red_resource_name: SSO resource name for RT access
-        local_admin_resource_name: SSO resource name for exercise administration
+        local_admin_resource_name: SSO resource name for environment administration
       virtual_machine:
         cpu: CPU cores
         ram: RAM

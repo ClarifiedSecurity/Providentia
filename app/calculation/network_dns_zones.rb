@@ -57,7 +57,7 @@ class NetworkDNSZones < Patterns::Calculation
           :customization_specs,
           :actor,
           :numbered_by,
-          { connection_nic: { network: [:address_pools, :exercise] } },
+          { connection_nic: { network: [:address_pools, :environment] } },
           { addresses: [:address_pool, { domain_binding: [:domain] }, { network: [:address_pools, :actor] }] }
         )
         .reorder(nil)

@@ -2,7 +2,7 @@
 
 class AddressesController < ApplicationController
   include VmPage
-  before_action :get_exercise, :get_network_interface, :get_virtual_machine
+  before_action :get_environment, :get_network_interface, :get_virtual_machine
   before_action :preload_form_collections, :preload_services
   before_action :get_address, only: %i[update destroy]
 
@@ -25,7 +25,7 @@ class AddressesController < ApplicationController
 
   private
     def get_network_interface
-      @network_interface = authorized_scope(@exercise.virtual_machines)
+      @network_interface = authorized_scope(@environment.virtual_machines)
         .find(params[:virtual_machine_id])
         .network_interfaces
         .find(params[:network_interface_id])

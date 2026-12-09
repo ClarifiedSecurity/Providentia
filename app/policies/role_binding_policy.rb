@@ -2,7 +2,7 @@
 
 class RoleBindingPolicy < ApplicationPolicy
   include EnvironmentAssociatedPolicy
-  skip_pre_check :allow_exercise_admins!, only: :destroy?
+  skip_pre_check :allow_environment_admins!, only: :destroy?
 
   def create?
     false
@@ -16,15 +16,15 @@ class RoleBindingPolicy < ApplicationPolicy
     next relation if user.super_admin?
 
     relation
-      .joins(:exercise)
+      .joins(:environment)
       .where(
-        exercise_id: RoleBinding.for_user(user)
-          .where(role: :environment_admin).pluck(:exercise_id)
+        environment_id: RoleBinding.for_user(user)
+          .where(role: :environment_admin).pluck(:environment_id)
       )
   end
 
   private
     def not_last_access?
-      exercise.role_bindings.role_environment_admin.where.not(id: record.id).exists?
+      environment.role_bindings.role_environment_admin.where.not(id: record.id).exists?
     end
 end

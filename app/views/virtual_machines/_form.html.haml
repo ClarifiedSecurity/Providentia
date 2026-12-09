@@ -1,5 +1,5 @@
 %article[@virtual_machine]
-  = simple_form_for([@exercise, @virtual_machine], html: { autocomplete: "off", data: { controller: 'model', action: "change->model#update" } }) do |f|
+  = simple_form_for([@environment, @virtual_machine], html: { autocomplete: "off", data: { controller: 'model', action: "change->model#update" } }) do |f|
     = f.error_notification
     = f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present?
 
@@ -94,7 +94,7 @@
       = render Layout::ResourceSection::Component.new(header: 'Customization specs') do |section|
         - if allowed_to?(:update?, @virtual_machine)
           - section.with_button do
-            = form_with(url: [@virtual_machine.exercise, @virtual_machine, :customization_specs]) do |_form|
+            = form_with(url: [@virtual_machine.environment, @virtual_machine, :customization_specs]) do |_form|
               %button.form-submit-add.text-sm.h-8{type: 'submit'}
                 %i.fas.fa-plus.self-center
                 Add customization spec

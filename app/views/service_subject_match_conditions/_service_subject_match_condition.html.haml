@@ -1,5 +1,5 @@
 .w-full
-  = form_with(model: service_subject_match_condition, url: exercise_service_service_subject_condition_path(@service.exercise, @service, service_subject, service_subject_match_condition.id), method: :patch, data: { controller: 'model', action: "change->model#update" }, html: { inert: !allowed_to?(:update?, service_subject) }) do |form|
+  = form_with(model: service_subject_match_condition, url: environment_service_service_subject_condition_path(@service.environment, @service, service_subject, service_subject_match_condition.id), method: :patch, data: { controller: 'model', action: "change->model#update" }, html: { inert: !allowed_to?(:update?, service_subject) }) do |form|
     .flex.grow.gap-x-2
       .grow{class: 'basis-1/3'}
         .font-bold.text-gray-700.dark:text-gray-200= service_subject_match_condition.class.human_attribute_name(:matcher_type)

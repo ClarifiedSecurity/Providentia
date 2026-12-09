@@ -15,7 +15,7 @@
       %i.fas.fa-circle-question
   - if @service.persisted? && allowed_to?(:create?, Check.new(service: @service))
     .grow.text-right.space-x-2
-      = form_with(url: [@service.exercise, @service, :checks], class: 'inline-block') do |form|
+      = form_with(url: [@service.environment, @service, :checks], class: 'inline-block') do |form|
         %button.leading-5.p-1.px-2.rounded-sm.text-white.bg-indigo-500{type: 'submit'}
           %i.fas.fa-plus.self-center
           Add check

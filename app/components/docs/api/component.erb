@@ -60,7 +60,7 @@ Example:
   "result": [
     {
       "id": "te",
-      "name": "Test Exercise"
+      "name": "Test Environment"
     }
   ]
 }
@@ -75,7 +75,7 @@ Example:
 {
   "result": {
     "id": "te",
-    "name": "Test Exercise",
+    "name": "Test Environment",
     "description": null,
     "teams": {
       "blue": [1, 2, 3, 4, 5],
@@ -139,8 +139,8 @@ Example:
           {
             "network_id": "blu",
             "cloud_id": "BLU01",
-            "domain": "test.exercise",
-            "fqdn": "server.test.exercise",
+            "domain": "test.environment",
+            "fqdn": "server.test.environment",
             "egress": true,
             "connection": false,
             "addresses": [
@@ -176,8 +176,8 @@ Example:
           {
             "network_id": "blu",
             "cloud_id": "BLU05",
-            "domain": "test.exercise",
-            "fqdn": "server.test.exercise",
+            "domain": "test.environment",
+            "fqdn": "server.test.environment",
             "egress": true,
             "connection": false,
             "addresses": [
@@ -223,7 +223,7 @@ Example:
       "instances": [
         {
           "cloud_id": "VLAN22-CRX-LOGS",
-          "domains": ["not.domain.test.exercise"],
+          "domains": ["not.domain.test.environment"],
           "address_pools": [
             {
               "id": "default-default-ipv4",
@@ -250,7 +250,7 @@ Example:
       "instances": [
         {
           "cloud_id": "team1",
-          "domains": ["team1.test.exercise"],
+          "domains": ["team1.test.environment"],
           "address_pools": [
             {
               "id": "default-default-ipv4",
@@ -265,7 +265,7 @@ Example:
         },
         {
           "cloud_id": "team2",
-          "domains": ["team2.test.exercise"],
+          "domains": ["team2.test.environment"],
           "address_pools": [
             {
               "id": "default-default-ipv4",
@@ -280,7 +280,7 @@ Example:
         },
         {
           "cloud_id": "team3",
-          "domains": ["team3.test.exercise"],
+          "domains": ["team3.test.environment"],
           "address_pools": [
             {
               "id": "default-default-ipv4",
@@ -295,7 +295,7 @@ Example:
         },
         {
           "cloud_id": "team4",
-          "domains": ["team4.test.exercise"],
+          "domains": ["team4.test.environment"],
           "address_pools": [
             {
               "id": "default-default-ipv4",
@@ -407,7 +407,7 @@ Example:
       "id": "zone_out",
       "name": "TORU",
       "config_map": {
-        "domain": "test.exercise"
+        "domain": "test.environment"
       },
       "children": []
     },
@@ -415,7 +415,7 @@ Example:
       "id": "zone_isp1",
       "name": "isp-link1",
       "config_map": {
-        "domain": "test.exercise"
+        "domain": "test.environment"
       },
       "children": []
     },
@@ -423,7 +423,7 @@ Example:
       "id": "zone_isp2",
       "name": "isp-link2",
       "config_map": {
-        "domain": "test.exercise"
+        "domain": "test.environment"
       },
       "children": []
     },
@@ -431,7 +431,7 @@ Example:
       "id": "zone_sinet",
       "name": "SINET",
       "config_map": {
-        "domain": "test.exercise"
+        "domain": "test.environment"
       },
       "children": []
     },
@@ -439,7 +439,7 @@ Example:
       "id": "zone_blu",
       "name": "BLUENET",
       "config_map": {
-        "domain": "test.exercise"
+        "domain": "test.environment"
       },
       "children": []
     },

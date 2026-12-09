@@ -12,7 +12,7 @@ class NetworkInterface < ApplicationRecord
   has_many :addresses, dependent: :destroy
   has_many :domain_bindings, through: :addresses
 
-  delegate :exercise, to: :virtual_machine, allow_nil: true
+  delegate :environment, to: :virtual_machine, allow_nil: true
 
   accepts_nested_attributes_for :addresses,
     reject_if: proc { |attributes| attributes.all? { |key, value| value.blank? || value == '0' } }
@@ -20,12 +20,12 @@ class NetworkInterface < ApplicationRecord
   after_save :update_numbered_actor, if: :network_id_previously_changed?
   after_save :network_change_cleanup
 
-  validate :network_in_exercise
+  validate :network_in_environment
 
   scope :egress, -> { where(egress: true) }
   scope :connectable, -> { joins(:addresses).where(addresses: { connection: true }) }
   scope :for_api, -> {
-    eager_load(addresses: [:address_pool], network: [:exercise, :address_pools])
+    eager_load(addresses: [:address_pool], network: [:environment, :address_pools])
   }
 
   def self.to_icon
@@ -49,9 +49,9 @@ class NetworkInterface < ApplicationRecord
   end
 
   private
-    def network_in_exercise
+    def network_in_environment
       return unless network
-      return if network.exercise == virtual_machine.exercise
+      return if network.environment == virtual_machine.environment
       errors.add(:network, :invalid)
     end
 

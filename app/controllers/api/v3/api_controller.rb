@@ -34,8 +34,8 @@ module API
           APIVerifyService.call(token_value).result
         end
 
-        def get_exercise
-          @exercise = authorized_scope(Exercise.all).friendly.find(params[:exercise_id])
+        def get_environment
+          @environment = authorized_scope(Environment.all).friendly.find(params[:environment_id])
         rescue ActiveRecord::RecordNotFound
           render_not_found
         end

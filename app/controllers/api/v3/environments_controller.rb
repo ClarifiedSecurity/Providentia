@@ -2,10 +2,10 @@
 
 module API
   module V3
-    class ExercisesController < APIController
+    class EnvironmentsController < APIController
       def index
         render json: {
-          result: authorized_scope(Exercise.all).map do |ex|
+          result: authorized_scope(Environment.all).map do |ex|
             {
               id: ex.slug,
               name: ex.name
@@ -15,9 +15,9 @@ module API
       end
 
       def show
-        exercise = authorized_scope(Exercise.all).friendly.find(params[:id])
+        environment = authorized_scope(Environment.all).friendly.find(params[:id])
 
-        render json: { result: ExercisePresenter.new(exercise) }
+        render json: { result: EnvironmentPresenter.new(environment) }
       rescue ActiveRecord::RecordNotFound
         render_not_found
       end

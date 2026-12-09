@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class APIPreviewsController < ApplicationController
-  before_action :get_exercise, :generate_presenters
+  before_action :get_environment, :generate_presenters
 
   def show
   end
@@ -13,16 +13,16 @@ class APIPreviewsController < ApplicationController
 
     def search_scope
       case params[:model]
-      when 'exercise'
-        authorized_scope(Exercise.all).friendly
+      when 'environment'
+        authorized_scope(Environment.all).friendly
       when 'virtual_machine'
-        authorized_scope(@exercise.virtual_machines)
+        authorized_scope(@environment.virtual_machines)
       when 'network'
-        authorized_scope(@exercise.networks).friendly
+        authorized_scope(@environment.networks).friendly
       when 'capability'
-        authorized_scope(@exercise.capabilities).friendly
+        authorized_scope(@environment.capabilities).friendly
       when 'service'
-        authorized_scope(@exercise.services).friendly
+        authorized_scope(@environment.services).friendly
       else
         raise ActionController::RoutingError, 'Not Found'
       end
@@ -34,14 +34,14 @@ class APIPreviewsController < ApplicationController
                         item.customization_specs.map do |spec|
                           API::V3::CustomizationSpecPresenter.new(spec)
                         end
-                      when 'exercise'
-                        [API::V3::ExercisePresenter.new(item)]
+                      when 'environment'
+                        [API::V3::EnvironmentPresenter.new(item)]
                       when 'network'
                         [API::V3::NetworkPresenter.new(item)]
                       when 'capability'
                         [API::V3::CapabilityPresenter.new(item)]
                       when 'service'
-                        [API::V3::ServicePresenter.new(item, authorized_scope(@exercise.customization_specs))]
+                        [API::V3::ServicePresenter.new(item, authorized_scope(@environment.customization_specs))]
       end
     end
 end

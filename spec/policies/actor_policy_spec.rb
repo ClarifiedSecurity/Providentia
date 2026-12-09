@@ -10,24 +10,24 @@ RSpec.describe ActorPolicy, type: :policy do
   describe_rule :show? do
     failed
 
-    failed 'with non-related exercise access' do
-      before { create(:role_binding, user_email: user.email, role: :environment_admin, exercise: create(:exercise)) }
+    failed 'with non-related environment access' do
+      before { create(:role_binding, user_email: user.email, role: :environment_admin, environment: create(:environment)) }
     end
 
     succeed 'with environment access role' do
-      before { create(:role_binding, user_email: user.email, role: :environment_member, exercise: record.exercise) }
+      before { create(:role_binding, user_email: user.email, role: :environment_member, environment: record.environment) }
     end
 
     succeed 'with environment net dev role' do
-      before { create(:role_binding, user_email: user.email, role: :environment_net_dev, exercise: record.exercise) }
+      before { create(:role_binding, user_email: user.email, role: :environment_net_dev, environment: record.environment) }
     end
 
     succeed 'with environment service dev role' do
-      before { create(:role_binding, user_email: user.email, role: :environment_service_dev, exercise: record.exercise) }
+      before { create(:role_binding, user_email: user.email, role: :environment_service_dev, environment: record.environment) }
     end
 
     succeed 'with environment admin role' do
-      before { create(:role_binding, user_email: user.email, role: :environment_admin, exercise: record.exercise) }
+      before { create(:role_binding, user_email: user.email, role: :environment_admin, environment: record.environment) }
     end
 
     succeed 'with super_admin' do
@@ -38,24 +38,24 @@ RSpec.describe ActorPolicy, type: :policy do
   describe_rule :create? do
     failed
 
-    failed 'with non-related exercise access' do
-      before { create(:role_binding, user_email: user.email, role: :environment_admin, exercise: create(:exercise)) }
+    failed 'with non-related environment access' do
+      before { create(:role_binding, user_email: user.email, role: :environment_admin, environment: create(:environment)) }
     end
 
     failed 'with environment access role' do
-      before { create(:role_binding, user_email: user.email, role: :environment_member, exercise: record.exercise) }
+      before { create(:role_binding, user_email: user.email, role: :environment_member, environment: record.environment) }
     end
 
     failed 'with environment net dev role' do
-      before { create(:role_binding, user_email: user.email, role: :environment_net_dev, exercise: record.exercise) }
+      before { create(:role_binding, user_email: user.email, role: :environment_net_dev, environment: record.environment) }
     end
 
     failed 'with environment service dev role' do
-      before { create(:role_binding, user_email: user.email, role: :environment_service_dev, exercise: record.exercise) }
+      before { create(:role_binding, user_email: user.email, role: :environment_service_dev, environment: record.environment) }
     end
 
     succeed 'with environment admin role' do
-      before { create(:role_binding, user_email: user.email, role: :environment_admin, exercise: record.exercise) }
+      before { create(:role_binding, user_email: user.email, role: :environment_admin, environment: record.environment) }
     end
 
     succeed 'with super_admin' do

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class AddressPoolsController < ApplicationController
-  before_action :get_exercise, :get_network
+  before_action :get_environment, :get_network
   before_action :get_address_pool, only: %i[update destroy]
 
   respond_to :turbo_stream
@@ -23,7 +23,7 @@ class AddressPoolsController < ApplicationController
 
   private
     def get_network
-      @network = authorized_scope(@exercise.networks)
+      @network = authorized_scope(@environment.networks)
         .friendly.find(params[:network_id])
     end
 

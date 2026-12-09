@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class ExerciseResourceUsage < Patterns::Calculation
+class EnvironmentResourceUsage < Patterns::Calculation
   private
     def result
       results = {

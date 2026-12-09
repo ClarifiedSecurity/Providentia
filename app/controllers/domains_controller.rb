@@ -1,25 +1,25 @@
 # frozen_string_literal: true
 
 class DomainsController < ApplicationController
-  before_action :get_exercise
+  before_action :get_environment
   before_action :get_domain, only: %i[show update destroy]
 
   def index
-    @domains = authorized_scope(@exercise.domains).order(:name)
+    @domains = authorized_scope(@environment.domains).order(:name)
   end
 
   def new
-    @domain = @exercise.domains.build
+    @domain = @environment.domains.build
     authorize! @domain
   end
 
   def show; end
 
   def create
-    @domain = @exercise.domains.build(domain_params)
+    @domain = @environment.domains.build(domain_params)
     authorize! @domain
     if @domain.save
-      redirect_to [@exercise, :domains], notice: 'Domain was successfully created.'
+      redirect_to [@environment, :domains], notice: 'Domain was successfully created.'
     else
       render :new, status: 400
     end
@@ -35,9 +35,9 @@ class DomainsController < ApplicationController
 
   def destroy
     if @domain.destroy
-      redirect_to [@exercise, :domains], notice: 'Domain was successfully destroyed.'
+      redirect_to [@environment, :domains], notice: 'Domain was successfully destroyed.'
     else
-      redirect_to [@exercise, :domains], flash: { error: @domain.errors.full_messages.join(', ') }
+      redirect_to [@environment, :domains], flash: { error: @domain.errors.full_messages.join(', ') }
     end
   end
 
@@ -47,7 +47,7 @@ class DomainsController < ApplicationController
     end
 
     def get_domain
-      @domain = @exercise.domains.find(params[:id])
+      @domain = @environment.domains.find(params[:id])
       authorize! @domain
     end
 end

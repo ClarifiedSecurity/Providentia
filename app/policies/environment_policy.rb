@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class ExercisePolicy < ApplicationPolicy
+class EnvironmentPolicy < ApplicationPolicy
   def index?
     true
   end
@@ -42,7 +42,7 @@ class ExercisePolicy < ApplicationPolicy
   end
 
   private
-    def exercise
+    def environment
       record
     end
 end

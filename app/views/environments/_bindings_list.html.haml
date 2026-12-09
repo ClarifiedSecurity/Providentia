@@ -16,5 +16,5 @@
             = binding.user_resource
 
         - if allowed_to?(:destroy?, binding)
-          = link_to [@exercise, binding], data: { turbo_method: 'delete', turbo_confirm: 'Are you sure?' }, class: 'opacity-0 group-hover:opacity-100 transition-opacity' do
+          = link_to [@environment, binding], data: { turbo_method: 'delete', turbo_confirm: 'Are you sure?' }, class: 'opacity-0 group-hover:opacity-100 transition-opacity' do
             %i.fas.fa-times-circle.text-red-600

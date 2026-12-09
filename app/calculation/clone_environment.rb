@@ -2,19 +2,19 @@
 
 class CloneEnvironment < Patterns::Calculation
   def cloned_environment
-    @cloned_environment ||= Exercise.insert(
+    @cloned_environment ||= Environment.insert(
         source_environment.attributes.merge(
           name: options[:name],
           abbreviation: options[:abbreviation],
           slug: nil
         ).except('id')
-      ).then { Exercise.find(_1.to_a.dig(0, 'id')) }
+      ).then { Environment.find(_1.to_a.dig(0, 'id')) }
   end
 
   private
     def result
       PaperTrail.request(whodunnit: options[:user]) do
-        Exercise.transaction do
+        Environment.transaction do
           cloned_environment.save!
           cloned_environment.reload
 
@@ -30,7 +30,7 @@ class CloneEnvironment < Patterns::Calculation
     end
 
     def source_environment
-      @source_environment ||= Exercise.find(subject)
+      @source_environment ||= Environment.find(subject)
     end
 
 
@@ -38,7 +38,7 @@ class CloneEnvironment < Patterns::Calculation
       tree.each do |node, children|
         new_actor = cloned_environment.actors.create(
           node.attributes.merge(
-            'exercise_id' => cloned_environment.id,
+            'environment_id' => cloned_environment.id,
             'created_at' => Time.now,
             'updated_at' => Time.now,
             'parent' => parent
@@ -58,7 +58,7 @@ class CloneEnvironment < Patterns::Calculation
     def clone_networks
       source_environment.networks.each do |network|
         new_network = Network.insert(
-          network.attributes.merge('exercise_id' => cloned_environment.id, 'created_at' => Time.now, 'updated_at' => Time.now).except('id')
+          network.attributes.merge('environment_id' => cloned_environment.id, 'created_at' => Time.now, 'updated_at' => Time.now).except('id')
         )
         next unless network.address_pools.any?
         AddressPool.insert_all(
@@ -73,7 +73,7 @@ class CloneEnvironment < Patterns::Calculation
       source_environment.virtual_machines.includes(network_interfaces: [:addresses]).each do |vm|
         new_vm = VirtualMachine.insert(
           vm.attributes.merge(
-            'exercise_id' => cloned_environment.id,
+            'environment_id' => cloned_environment.id,
             'actor_id' => find_actor_in_cloned_environment(vm.actor).id,
             'numbered_by_id' => find_numerable_in_cloned_environment(vm.numbered_by)&.id,
             'created_at' => Time.now,
@@ -154,7 +154,7 @@ class CloneEnvironment < Patterns::Calculation
       return if source_environment.capabilities.empty?
       Capability.insert_all(
         source_environment.capabilities.map do |cap|
-          cap.attributes.merge('exercise_id' => cloned_environment.id).except('id')
+          cap.attributes.merge('environment_id' => cloned_environment.id).except('id')
         end
       )
     end
@@ -164,7 +164,7 @@ class CloneEnvironment < Patterns::Calculation
       return if current_services.empty?
       new_service_ids = Service.insert_all(
         current_services.map do |service|
-          service.attributes.merge('exercise_id' => cloned_environment.id).except('id')
+          service.attributes.merge('environment_id' => cloned_environment.id).except('id')
         end
       )
 

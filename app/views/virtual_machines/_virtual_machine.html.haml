@@ -1,7 +1,7 @@
 %host.group.py-2.rounded-3xl.bg-gray-100.ring.dark:bg-gray-700.hover:bg-gray-200.hover:dark:bg-gray-800.transition-colors{id: dom_id(virtual_machine), class: 'ring-gray-300/70 dark:ring-gray-600/70 hover:ring-gray-400/70'}
   %actor<>= render Avatar::Actor::Component.new(virtual_machine.actor)
   %name.flex.items-center
-    = link_to virtual_machine.name, [virtual_machine.exercise, virtual_machine], class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200 grow', data: { turbo_frame: '_top'}
+    = link_to virtual_machine.name, [virtual_machine.environment, virtual_machine], class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200 grow', data: { turbo_frame: '_top'}
     - if virtual_machine.custom_instance_count.to_i > 1
       %span.rounded-full.mx-1.py-1.px-2.bg-green-100.text-green-500.whitespace-nowrap
         = virtual_machine.custom_instance_count
@@ -20,7 +20,7 @@
     - if virtual_machine.connection_nic
       = render Modal::Component.new(only_body: true) do |c|
         - c.with_body do
-          = turbo_frame_tag dom_id(virtual_machine, :addresses), src: [:address_preview, @exercise, virtual_machine], loading: "lazy"
+          = turbo_frame_tag dom_id(virtual_machine, :addresses), src: [:address_preview, @environment, virtual_machine], loading: "lazy"
 
         = link_to 'javascript:;', class: 'text-white bg-linear-to-r from-purple-500 to-pink-500 hover:bg-linear-to-l focus:ring-4 focus:outline-hidden focus:ring-purple-200 dark:focus:ring-purple-800 font-medium rounded-lg text-xs text-center px-2 py-1 whitespace-nowrap', data: { action: "click->dialog#open" } do
           All addresses
@@ -44,7 +44,7 @@
 
   - if allowed_to?(:destroy?, virtual_machine)
     %delete
-      = link_to [virtual_machine.exercise, virtual_machine], data: { turbo_method: 'delete', turbo_confirm: 'Are you sure?' }, class: 'opacity-0 group-hover:opacity-100 transition-opacity' do
+      = link_to [virtual_machine.environment, virtual_machine], data: { turbo_method: 'delete', turbo_confirm: 'Are you sure?' }, class: 'opacity-0 group-hover:opacity-100 transition-opacity' do
         %i.fas.fa-times-circle.text-red-600
 
 

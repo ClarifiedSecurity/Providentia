@@ -1,6 +1,6 @@
 - if @capabilities.any?
   - @capabilities.group_by(&:actor_ids).each do |actor_ids, capabilities|
-    = render 'result_set', actors: authorized_scope(@exercise.actors).find(actor_ids) , capabilities:
+    = render 'result_set', actors: authorized_scope(@environment.actors).find(actor_ids) , capabilities:
 
 - else
   = render Listing::Empty::Component.new(klass: Capability)

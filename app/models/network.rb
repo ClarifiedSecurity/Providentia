@@ -3,12 +3,12 @@
 class Network < ApplicationRecord
   include VisibilityFromActor
   extend FriendlyId
-  friendly_id :abbreviation, use: [:slugged, :scoped], scope: :exercise
+  friendly_id :abbreviation, use: [:slugged, :scoped], scope: :environment
   has_paper_trail
 
   enum :visibility, { public: 1, actor_only: 2 }, prefix: :visibility
 
-  belongs_to :exercise
+  belongs_to :environment
   belongs_to :actor
   has_many :network_interfaces, dependent: :restrict_with_error
   has_many :address_pools, dependent: :destroy
@@ -22,7 +22,7 @@ class Network < ApplicationRecord
   after_touch :invalidate_vm_cache
 
   validates :name, :abbreviation, presence: true
-  validates :abbreviation, uniqueness: { scope: :exercise }, format: { with: /\A[a-z0-9_]+\z/, message: 'can only contain lowercase letters, numbers, and underscores' }, length: { maximum: 13 }
+  validates :abbreviation, uniqueness: { scope: :environment }, format: { with: /\A[a-z0-9_]+\z/, message: 'can only contain lowercase letters, numbers, and underscores' }, length: { maximum: 13 }
 
   scope :search, ->(query) {
     columns = %w{

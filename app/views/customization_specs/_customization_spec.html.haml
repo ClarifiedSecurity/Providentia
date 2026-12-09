@@ -1,5 +1,5 @@
 .px-4.py-5[customization_spec]
-  = form_with(model: customization_spec, url: [customization_spec.exercise, customization_spec.virtual_machine, customization_spec], data: { controller: 'model', action: "change->model#update"}) do |form|
+  = form_with(model: customization_spec, url: [customization_spec.environment, customization_spec.virtual_machine, customization_spec], data: { controller: 'model', action: "change->model#update"}) do |form|
     %fieldset{disabled: !allowed_to?(:update?, customization_spec)}
       .flex.flex-row.flex-wrap.gap-x-4.gap-y-2
         .grow
@@ -72,7 +72,7 @@
                 %i.fas.fa-circle-question
 
           - tags = customization_spec.taggings.includes(:tag).order(:created_at).map { it.tag.name }.join(', ')
-          = form.text_field :tag_list, { value: tags, id: "customization_spec#{customization_spec.id}_tag_list", data: { controller: 'select', create: true, select_options_value: ActsAsTaggableOn::Tag.for_tenant("exercise_#{@exercise.id}").uniq.pluck(:name) }, disabled: !allowed_to?(:update?, @virtual_machine) }
+          = form.text_field :tag_list, { value: tags, id: "customization_spec#{customization_spec.id}_tag_list", data: { controller: 'select', create: true, select_options_value: ActsAsTaggableOn::Tag.for_tenant("environment_#{@environment.id}").uniq.pluck(:name) }, disabled: !allowed_to?(:update?, @virtual_machine) }
 
       - if @services[customization_spec.id].any?
         .mt-2
@@ -80,4 +80,4 @@
 
           %p.text-center.pt-1
             - @services[customization_spec.id].each do |service|
-              = link_to service.name, [@exercise, service], class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200 px-1 whitespace-nowrap'
+              = link_to service.name, [@environment, service], class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200 px-1 whitespace-nowrap'

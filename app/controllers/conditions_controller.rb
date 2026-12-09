@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class ConditionsController < ApplicationController
-  before_action :get_exercise, :get_service, :get_subject
+  before_action :get_environment, :get_service, :get_subject
   before_action :get_condition, only: %i[update destroy]
 
   respond_to :turbo_stream
@@ -42,7 +42,7 @@ class ConditionsController < ApplicationController
     end
 
     def get_service
-      @service = authorized_scope(@exercise.services).friendly.find(params[:service_id])
+      @service = authorized_scope(@environment.services).friendly.find(params[:service_id])
     end
 
     def get_subject

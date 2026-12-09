@@ -5,7 +5,7 @@
       Basic information for new host
 
   - c.with_main do
-    = form_with(model: @exercise.virtual_machines.build, url: [@exercise, @virtual_machine], html: { autocomplete: :off }) do |form|
+    = form_with(model: @environment.virtual_machines.build, url: [@environment, @virtual_machine], html: { autocomplete: :off }) do |form|
       %fieldset.px-4.py-5.bg-white.dark:bg-gray-800.space-y-6.sm:p-6.grid.grid-cols-2.gap-6
         %p
           = form.label :name, class: 'block font-bold text-gray-700 dark:text-gray-200'
@@ -16,7 +16,7 @@
 
         %p
           = form.label :actor_id, class: 'block font-bold text-gray-700 dark:text-gray-200'
-          = form.collection_select :actor_id, sorted_tree_options(authorized_scope(@exercise.actors, as: :vm_dev)), :last, :first, { include_blank: true }, { class: 'form-input mt-1', data: { controller: 'select'} }
+          = form.collection_select :actor_id, sorted_tree_options(authorized_scope(@environment.actors, as: :vm_dev)), :last, :first, { include_blank: true }, { class: 'form-input mt-1', data: { controller: 'select'} }
 
           - if @virtual_machine.errors[:actor]
             %span.text-red-600= @virtual_machine.errors[:actor].to_sentence

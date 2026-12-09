@@ -4,7 +4,7 @@ class DomainPolicy < ApplicationPolicy
   include EnvironmentAssociatedPolicy
 
   def show?
-    can_read_exercise?
+    can_read_environment?
   end
 
   def create?
@@ -23,7 +23,7 @@ class DomainPolicy < ApplicationPolicy
     next relation if user.super_admin?
     relation
       .distinct
-      .joins(:exercise)
-      .merge(Exercise.for_user(user))
+      .joins(:environment)
+      .merge(Environment.for_user(user))
   end
 end

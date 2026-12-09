@@ -21,7 +21,7 @@
 
         .flex.flex-row.gap-4.mt-4
           - feature.assets.each do |asset|
-            = link_to [exercise, asset.name.underscore.pluralize.to_sym], class: 'flex-1 flex flex-col p-2 text-center rounded-xl shadow/20 bg-slate-300/60 hover:bg-slate-300 transition-colors' do
+            = link_to [environment, asset.name.underscore.pluralize.to_sym], class: 'flex-1 flex flex-col p-2 text-center rounded-xl shadow/20 bg-slate-300/60 hover:bg-slate-300 transition-colors' do
               %number-counter.text-4xl.my-1{data: { controller: 'animated-number', animated_number: { start_value: 0, end_value: asset_count(asset), duration_value: 600} }}= asset_count(asset)
               %span
                 = asset.model_name.human(count: asset_count(asset))
@@ -37,7 +37,7 @@
         .col-span-3
           = render Listing::Empty::Component.new(klass: Actor) do
             - if allowed_to?(:create?, :actor)
-              = link_to "Create the first actor", [:new, @exercise, :actor], class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200'
+              = link_to "Create the first actor", [:new, @environment, :actor], class: 'text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-200'
               to get started
 
   - cache(resource_cache_key) do
