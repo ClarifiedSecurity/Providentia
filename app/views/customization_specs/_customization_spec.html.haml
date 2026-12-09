@@ -19,10 +19,6 @@
         - if customization_spec.virtual_machine.clustered?
           .flex.flex-col.gap-1= render Form::Toggle::Component.new(form, field: :cluster_mode, disabled: !allowed_to?(:update?, customization_spec), label: CustomizationSpec.human_attribute_name(:cluster_mode))
 
-        %div
-          = form.label :api_id, class: 'block font-bold text-gray-700 dark:text-gray-200'
-          %p.my-3= customization_spec.slug
-
         - unless customization_spec.mode_host?
           .text-right.shrink
             = link_to 'javascript:;', data: { action: "model#delete" } do

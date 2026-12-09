@@ -87,7 +87,6 @@ en:
         mode: IP family
       customization_spec:
         user_id: Owner
-        api_id: Instance ID in API
         role_name: Customization role name
         dns_name: DNS name
       actor_number_config:
