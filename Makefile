@@ -32,6 +32,9 @@ shell: .makerc-vars ## Open container shell
 console: .makerc-vars ## Open rails console
 	$(SUDO_COMMAND) docker compose -f docker-compose-dev.yml exec web rails c
 
+dbconsole:
+	$(SUDO_COMMAND) docker compose -f docker-compose-dev.yml exec postgresql psql providentia_db
+
 logs: .makerc-vars ## Tail all logs
 	$(SUDO_COMMAND) docker compose -f docker-compose-dev.yml logs -f --tail=100
 
