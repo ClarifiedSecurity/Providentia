@@ -71,7 +71,7 @@ module ApplicationHelper
     end
   end
 
-  def sorted_tree_options(scope = authorized_scope(OperatingSystem.all))
+  def sorted_tree_options(scope)
     OrderedTree
       .result_for(scope)
       .map { |i| ["#{'-' * i.depth} #{i.name}", i.id] }

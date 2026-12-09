@@ -48,3 +48,4 @@ pin '@floating-ui/utils/dom', to: '@floating-ui--utils--dom.js' # @0.2.12
 pin 'stimulus-use' # @0.53.1
 pin '@orchidjs/sifter', to: '@orchidjs--sifter.js' # @1.1.0
 pin '@orchidjs/unicode-variants', to: '@orchidjs--unicode-variants.js' # @1.1.2
+pin "fuse.js/basic", to: "fuse.js--basic.js" # @7.5.0

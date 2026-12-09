@@ -48,7 +48,10 @@
         - c.with_main do
           .px-4.py-5.bg-white.dark:bg-gray-800.space-y-6.p-6
             .grid.gap-6.grid-cols-3
-              .col-span-3= f.association :operating_system, collection: sorted_tree_options, input_html: { disabled: !allowed_to?(:update?, @virtual_machine), data: { controller: 'select' } }
+              .col-span-3
+                = f.label :operating_system_id
+                .mt-1
+                  = render Form::OsTreeSelect::Component.new(f, :operating_system, authorized_scope(OperatingSystem.all))
               = f.input :cpu, placeholder: @virtual_machine.operating_system&.applied_cpu.to_s
               %div
                 = f.label :ram

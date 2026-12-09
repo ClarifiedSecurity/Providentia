@@ -1,0 +1,31 @@
+.relative{data: {controller: "os-tree-select", os_tree_select_selected_id_value: selected&.id}}
+  = form.hidden_field field_name, value: selected&.id, data: {os_tree_select_target: "input"}
+  %button{type: "button",
+          class: "w-full flex items-center gap-2 px-3 py-2 text-left bg-white dark:bg-gray-500 border border-gray-300 dark:border-black rounded-md shadow-xs text-gray-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
+          data: {action: "click->os-tree-select#toggle", os_tree_select_target: "trigger"}}
+    %span.w-5.text-center.shrink-0{data: {os_tree_select_target: "icon"}}
+      %i.fa{class: (selected || OperatingSystem).to_icon}
+    %span.grow.truncate{class: (selected ? nil : "text-gray-400 dark:text-gray-300"), data: {os_tree_select_target: "label"}}
+      = selected&.name || "Select operating system"
+    %i.fas.fa-angle-down.shrink-0
+  .hidden.absolute.z-10.mt-1.w-full.bg-white.dark:bg-gray-700.border.border-gray-200.dark:border-gray-600.rounded-md.shadow-lg{data: {os_tree_select_target: "panel"}}
+    .px-3.py-2.border-b.border-gray-200.dark:border-gray-600.relative
+      %i.fas.fa-search.absolute.left-5.inset-y-0.my-auto.h-3.text-xs.text-gray-400.dark:text-gray-300.pointer-events-none
+      %input.w-full.pl-8.pr-2.py-1.5.text-sm.bg-gray-50.dark:bg-gray-600.border.border-gray-300.dark:border-gray-500.rounded-md.text-gray-900.dark:text-white.placeholder-gray-400.dark:placeholder-gray-300.focus:outline-hidden.focus:ring-1.focus:ring-indigo-500.focus:border-indigo-500{type: "text", placeholder: "Search operating systems", autocomplete: "off", data: {os_tree_select_target: "search", action: "input->os-tree-select#search"}}
+    .flex.items-center.gap-2.px-3.py-2.border-b.border-gray-200.dark:border-gray-600.text-xs.text-gray-500.dark:text-gray-400{data: {os_tree_select_target: "breadcrumb"}}
+    %ul.max-h-72.overflow-y-auto.py-1{data: {os_tree_select_target: "list"}}
+      - if operating_systems.empty?
+        %li.px-3.py-2.text-sm.text-gray-500.dark:text-gray-400 No operating systems
+      %li.hidden.px-3.py-2.text-sm.text-gray-500.dark:text-gray-400{data: {os_tree_select_target: "noResults"}} No matching operating systems
+      - operating_systems.each do |os|
+        - if os.is_childless?
+          %li.flex.items-center.px-1{data: {id: os.id, parent: os.parent_id, name: os.name, icon: os.to_icon, leaf: true}}
+            %button.grow.flex.items-center.gap-2.px-2.py-1.5.text-left.text-sm.rounded-md.hover:bg-gray-100.dark:hover:bg-gray-600{type: "button", data: {action: "click->os-tree-select#select"}}
+              %i.w-5.text-center.shrink-0{class: os.to_icon}
+              %span.truncate= os.name
+        - else
+          %li.flex.items-center.px-1{data: {id: os.id, parent: os.parent_id, name: os.name, icon: os.to_icon}}
+            %button.grow.flex.items-center.gap-2.px-2.py-1.5.text-left.text-sm.font-medium.rounded-md.hover:bg-indigo-50.dark:hover:bg-gray-600{type: "button", data: {action: "click->os-tree-select#drill"}}
+              %i.w-5.text-center.shrink-0{class: os.to_icon}
+              %span.truncate= os.name
+              %i.fas.fa-angle-right.ml-auto.text-xs.text-gray-400.dark:text-gray-300.shrink-0

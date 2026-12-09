@@ -6,7 +6,12 @@
 
     .px-4.py-5.space-y-6.sm:p-6
       = f.input :name
-      = f.input :parent_id, collection: sorted_tree_options, input_html: { data: { controller: 'select' } }
+      .col-span-3
+        = f.label :parent_id
+        .mt-1
+          = render Form::OsTreeSelect::Component.new(f, :parent, authorized_scope(OperatingSystem.all))
+
+      -# = f.input :parent_id, collection: sorted_tree_options, input_html: { data: { controller: 'select' } }
 
     .px-4.py-5.space-y-1.sm:p-6
       %h2.text-xl Hardware

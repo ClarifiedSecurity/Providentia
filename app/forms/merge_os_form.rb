@@ -9,6 +9,8 @@ class MergeOsForm < Patterns::Form
   validate :source_not_same_as_destination
   validates :source_id, :destination_id, presence: true
 
+  def destination = OperatingSystem.find_by(id: destination_id)
+
   private
     def source_not_same_as_destination
       errors.add(:destination_id, :invalid) if source_id == destination_id
