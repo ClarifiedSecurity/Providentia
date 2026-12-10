@@ -30,10 +30,15 @@
           .px-4.py-5.bg-white.dark:bg-gray-800.space-y-6.p-6
             .grid.gap-6.grid-cols-2.xl:grid-cols-4
               .col-span-2= f.input :name
-              = f.association :actor, collection: sorted_tree_options(@actors), include_blank: false, input_html: { disabled: !allowed_to?(:update?, @virtual_machine), data: { controller: 'select' } }
-              = f.input :visibility, collection: visibility_modes, include_blank: false, input_html: { disabled: !allowed_to?(:update?, @virtual_machine), data: { controller: 'select' } }
+              .col-span-2= f.association :system_owner, collection: @system_owners, input_html: { disabled: !allowed_to?(:update?, @virtual_machine), data: { controller: 'select' } }
 
-            = f.association :system_owner, collection: @system_owners, input_html: { disabled: !allowed_to?(:update?, @virtual_machine), data: { controller: 'select' } }
+            .grid.gap-6.grid-cols-4
+              .col-span-3
+                = f.label :actor_id
+                .mt-1
+                  = render Form::TreeSelect::Actor::Component.new(f, :actor, @actors)
+              .col-span-1= f.input :visibility, collection: visibility_modes, include_blank: false, input_html: { disabled: !allowed_to?(:update?, @virtual_machine), data: { controller: 'select' } }
+
             = f.input :description, input_html: { data: { controller: "textarea-autogrow" } }
 
       .py-5
@@ -51,7 +56,7 @@
               .col-span-3
                 = f.label :operating_system_id
                 .mt-1
-                  = render Form::OsTreeSelect::Component.new(f, :operating_system, authorized_scope(OperatingSystem.all))
+                  = render Form::TreeSelect::OperatingSystem::Component.new(f, :operating_system, authorized_scope(OperatingSystem.all))
               = f.input :cpu, placeholder: @virtual_machine.operating_system&.applied_cpu.to_s
               %div
                 = f.label :ram

@@ -1,0 +1,32 @@
+.relative{data: {controller: "tree-select", tree_select_selected_id_value: selected&.id}}
+  = form.hidden_field field_name, value: selected&.id, data: {tree_select_target: "input"}
+  %button{type: "button",
+          class: "w-full flex items-center gap-2 px-3 py-2 text-left bg-white dark:bg-gray-500 border border-gray-300 dark:border-black rounded-md shadow-xs text-gray-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
+          data: {action: "click->tree-select#toggle", tree_select_target: "trigger"}}
+    %span.grow.min-w-0.truncate.flex.items-center.gap-2{data: {tree_select_target: "chip"}}
+      - if selected
+        = trigger_display(selected)
+      - else
+        %span.text-gray-400.dark:text-gray-300= "Select #{entity_noun}"
+    %i.fas.fa-angle-down.shrink-0
+  .hidden.absolute.z-10.mt-1.w-full.min-w-80.bg-white.dark:bg-gray-700.border.border-gray-200.dark:border-gray-600.rounded-md.shadow-lg{data: {tree_select_target: "panel"}}
+    .px-3.py-2.border-b.border-gray-200.dark:border-gray-600.relative
+      %i.fas.fa-search.absolute.left-5.inset-y-0.my-auto.h-3.text-xs.text-gray-400.dark:text-gray-300.pointer-events-none
+      %input.w-full.pl-8.pr-2.py-1.5.text-sm.bg-gray-50.dark:bg-gray-600.border.border-gray-300.dark:border-gray-500.rounded-md.text-gray-900.dark:text-white.placeholder-gray-400.dark:placeholder-gray-300.focus:outline-hidden.focus:ring-1.focus:ring-indigo-500.focus:border-indigo-500{type: "text", placeholder: "Search #{entity_noun.pluralize}", autocomplete: "off", data: {tree_select_target: "search", action: "input->tree-select#search"}}
+    .flex.items-center.gap-2.px-3.py-2.border-b.border-gray-200.dark:border-gray-600.text-xs.text-gray-500.dark:text-gray-400{data: {tree_select_target: "breadcrumb"}}
+    %ul.max-h-72.overflow-y-auto.py-1{data: {tree_select_target: "list"}}
+      - if records.empty?
+        %li.px-3.py-2.text-sm.text-gray-500.dark:text-gray-400= "No #{entity_noun.pluralize}"
+      %li.hidden.px-3.py-2.text-sm.text-gray-500.dark:text-gray-400{data: {tree_select_target: "noResults"}}= "No matching #{entity_noun.pluralize}"
+      - records.each do |record|
+        %li.flex.items-center.px-1{data: {id: record.id, parent: record.parent_id, name: record.name}}
+          - if row_selectable?(record)
+            %button.grow.min-w-0.flex.items-center.gap-2.px-2.py-1.5.text-left.text-sm.rounded-md.hover:bg-gray-100.dark:hover:bg-gray-600{type: "button", data: {action: "tree-select#select"}}
+              = row_content(record)
+              - if !record.is_childless?
+                %button.self-stretch.shrink-0.flex.items-center.justify-center.px-2.text-sm.rounded-md.bg-gray-100.dark:bg-gray-600.text-indigo-500.dark:text-indigo-300.hover:bg-indigo-100.dark:hover:bg-gray-500.hover:text-indigo-700.dark:hover:text-indigo-200{type: "button", data: {action: "tree-select#drill"}}
+                  %i.fas.fa-angle-right
+          - else
+            %button.grow.min-w-0.flex.items-center.gap-2.px-2.py-1.5.text-left.text-sm.font-medium.rounded-md.hover:bg-indigo-50.dark:hover:bg-gray-600{type: "button", data: {action: "tree-select#drill"}}
+              = row_content(record)
+              %i.fas.fa-angle-right.ml-auto.text-xs.text-gray-400.dark:text-gray-300.shrink-0

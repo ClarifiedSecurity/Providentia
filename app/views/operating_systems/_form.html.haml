@@ -9,7 +9,7 @@
       .col-span-3
         = f.label :parent_id
         .mt-1
-          = render Form::OsTreeSelect::Component.new(f, :parent, authorized_scope(OperatingSystem.all))
+          = render Form::TreeSelect::OperatingSystem::Component.new(f, :parent, authorized_scope(OperatingSystem.all))
 
       -# = f.input :parent_id, collection: sorted_tree_options, input_html: { data: { controller: 'select' } }
 

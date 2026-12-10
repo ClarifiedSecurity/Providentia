@@ -8,8 +8,7 @@ export default class extends Controller {
   static targets = [
     "trigger",
     "panel",
-    "icon",
-    "label",
+    "chip",
     "breadcrumb",
     "list",
     "search",
@@ -41,7 +40,7 @@ export default class extends Controller {
     const initial = this.rows.find(
       (row) => row.dataset.id == this.selectedIdValue,
     );
-    if (initial && initial.dataset.leaf) this.markSelected(initial);
+    if (initial) this.markSelected(initial);
     this.renderLevel();
   }
 
@@ -116,9 +115,9 @@ export default class extends Controller {
       this.selectedRow.classList.remove(...SELECTED_CLASSES);
     this.selectedRow = row;
     this.markSelected(row);
-    this.iconTarget.innerHTML = `<i class="${row.dataset.icon}"></i>`;
-    this.labelTarget.textContent = row.dataset.name;
-    this.labelTarget.classList.remove("text-gray-400", "dark:text-gray-300");
+    let template = row.querySelector("[data-chip-template]").cloneNode(true)
+    template.classList.remove('hidden');
+    this.chipTarget.replaceChildren(template);
     this.selectedIdValue = row.dataset.id;
     this.inputTarget.value = row.dataset.id;
     this.inputTarget.dispatchEvent(new Event("change", { bubbles: true }));
@@ -158,7 +157,7 @@ export default class extends Controller {
     button.className = "hover:text-indigo-600 dark:hover:text-indigo-300";
     button.textContent = label;
     button.dataset.parentTarget = parentId;
-    button.dataset.action = "os-tree-select#navigate";
+    button.dataset.action = "tree-select#navigate";
     return button;
   }
 
