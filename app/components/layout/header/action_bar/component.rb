@@ -105,6 +105,7 @@ class Layout::Header::ActionBar::Component < ApplicationViewComponent
     [
       edit,
       api_preview,
+      duplicate,
       delete
     ].compact
   end
@@ -135,6 +136,15 @@ class Layout::Header::ActionBar::Component < ApplicationViewComponent
           url: "/api_preview/#{environment.to_param}/#{@item.class.model_name.singular_route_key}/#{@item.to_param}"
         )
       )
+    end
+
+    def duplicate
+      if @item.is_a?(VirtualMachine) && helpers.allowed_to?(:duplicate?, @item)
+        Action.new(
+          text: 'Duplicate', icon: 'fa-clone',
+          url: url_for([exercise, @item, :duplicate])
+        )
+      end
     end
 
     def delete
