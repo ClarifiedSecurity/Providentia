@@ -28,7 +28,7 @@ class ActorNumberConfigsController < ApplicationController
 
   private
     def get_actor
-      @actor = authorized_scope(@environment.actors).find(params[:actor_id])
+      @actor = authorized_scope(@environment.actors).friendly.find(params[:actor_id])
     end
 
     def get_config
