@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # check=error=true
 
-ARG RUBY_VERSION=4.0.10
+ARG RUBY_VERSION=4.1.0
 
 # BASE IMAGE
 FROM ruby:$RUBY_VERSION-alpine AS base
@@ -30,8 +30,9 @@ RUN wget -O - https://github.com/jemalloc/jemalloc/releases/download/5.4.0/jemal
 FROM base AS builder_development
 RUN apk add --no-cache --update \
   build-base \
-  postgresql-dev \
+  linux-headers \
   yaml-dev \
+  postgresql-dev \
   git
 COPY Gemfile Gemfile.lock ./
 RUN bundle install --jobs $(nproc) --retry 3 && \
@@ -45,10 +46,7 @@ RUN apk add --no-cache --update \
   tzdata \
   sqlite \
   postgresql-client \
-  less \
-  graphviz \
-  yaml-dev \
-  ttf-dejavu
+  less
 
 RUN addgroup -S -g ${CONTAINER_GROUP_ID} $CONTAINER_USER_NAME && \
   adduser -S -u ${CONTAINER_USER_ID} -g $CONTAINER_USER_NAME -h /home/$CONTAINER_USER_NAME -s /bin/bash $CONTAINER_USER_NAME
@@ -76,10 +74,11 @@ ENV RAILS_ENV=production \
 
 RUN apk add --no-cache --update \
   build-base \
+  linux-headers \
+  yaml-dev \
   git \
   tzdata \
   postgresql-dev \
-  yaml-dev \
   less
 
 COPY Gemfile Gemfile.lock ./
