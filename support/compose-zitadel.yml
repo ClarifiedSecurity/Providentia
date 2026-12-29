@@ -18,7 +18,7 @@ services:
         condition: service_completed_successfully
       postgresql:
         condition: service_healthy
-    image: "ghcr.io/zitadel/zitadel:v4.15.3"
+    image: ghcr.io/zitadel/zitadel:v4.23.2
     user: "0"
     command: 'start-from-init --masterkey "MasterkeyNeedsToHave32Characters" --tlsMode disabled'
     environment:
@@ -68,7 +68,7 @@ services:
       caddy.reverse_proxy: "h2c://{{upstreams 8080}}"
 
   zitadel-login:
-    image: ghcr.io/zitadel/zitadel-login:v4.15.3
+    image: ghcr.io/zitadel/zitadel-login:v4.23.2
     restart: unless-stopped
     user: "0"
     environment:
@@ -107,7 +107,7 @@ services:
       - -c
     command:
       - |
-        terraform init -input=false &&
+        terraform init -upgrade -input=false &&
         terraform apply -auto-approve -input=false
     restart: on-failure:3
     environment:

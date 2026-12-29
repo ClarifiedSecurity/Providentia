@@ -2,12 +2,12 @@ terraform {
   required_providers {
     zitadel = {
       source  = "zitadel/zitadel"
-      version = "3.3.0"
+      version = "3.8.8"
     }
 
     local = {
       source = "hashicorp/local"
-      version = "2.9.0"
+      version = "2.9.1"
     }
   }
 
