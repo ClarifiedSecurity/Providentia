@@ -16,12 +16,12 @@ services:
       # authentication config for builtin zitadel
       # the client is dynamic and will be created by the terraform script:
       # OIDC_CLIENT_ID and OIDC_CLIENT_SECRET will be read by container entrypoint
-      OIDC_ISSUER: http://${ZITADEL_DOMAIN:-zitadel.localhost}
-      OIDC_ENABLE_HTTP: true
+      OIDC_ISSUER: https://${ZITADEL_DOMAIN:-zitadel.localhost}
+      OIDC_ENABLE_HTTP: false # will be removed
       OIDC_EXTRA_SCOPES: profile,email
       OIDC_AUTHORIZATION_ROLES_CLAIM: urn:zitadel:iam:org:project:roles
 
-      BASE_URI: http://${PROVIDENTIA_DOMAIN:-providentia.localhost}
+      BASE_URI: https://${PROVIDENTIA_DOMAIN:-providentia.localhost}
     volumes:
       - dynamic_env:/srv/env
     healthcheck:

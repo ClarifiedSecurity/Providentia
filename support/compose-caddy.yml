@@ -15,10 +15,6 @@ services:
         aliases:
           - caddy
           - ${ZITADEL_DOMAIN:-zitadel.localhost}
-    labels:
-      caddy_0:
-      caddy_0.servers_0: :80
-      caddy_0.servers_0.protocols: h1 h2c
 
 volumes:
   caddy_data:

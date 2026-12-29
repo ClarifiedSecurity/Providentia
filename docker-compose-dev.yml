@@ -52,14 +52,6 @@ services:
       service: caddy
 
     restart: !override no
-    ports: !override
-      - "80:80"
-    labels: !override
-      caddy_0:
-      caddy_0.auto_https: off
-      caddy_0.servers_0: :80
-      caddy_0.servers_0.protocols: h1 h2c
-      # caddy_0.debug:
 
 volumes:
   caddy_data:

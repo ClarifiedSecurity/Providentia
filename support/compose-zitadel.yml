@@ -23,8 +23,8 @@ services:
     command: 'start-from-init --masterkey "MasterkeyNeedsToHave32Characters" --tlsMode disabled'
     environment:
       ZITADEL_EXTERNALDOMAIN: ${ZITADEL_DOMAIN:-zitadel.localhost}
-      ZITADEL_EXTERNALPORT: ${ZITADEL_EXTERNALPORT:-80}
-      ZITADEL_EXTERNALSECURE: ${ZITADEL_EXTERNALSECURE:-false}
+      ZITADEL_EXTERNALPORT: ${ZITADEL_EXTERNALPORT:-443}
+      ZITADEL_EXTERNALSECURE: ${ZITADEL_EXTERNALSECURE:-true}
       ZITADEL_TLS_ENABLED: ${ZITADEL_TLS_ENABLED:-false}
 
       ZITADEL_FIRSTINSTANCE_TRUSTEDDOMAINS: ${ZITADEL_DOMAIN:-zitadel.localhost}
@@ -63,7 +63,7 @@ services:
       retries: 12
       start_period: 20s
     labels:
-      caddy: "http://${ZITADEL_DOMAIN:-zitadel.localhost}, https://${ZITADEL_DOMAIN:-zitadel.localhost}"
+      caddy: "${ZITADEL_DOMAIN:-zitadel.localhost}"
       caddy.tls: internal
       caddy.reverse_proxy: "h2c://{{upstreams 8080}}"
 

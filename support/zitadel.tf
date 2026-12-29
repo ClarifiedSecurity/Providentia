@@ -22,8 +22,9 @@ variable "ZITADEL_LOCATION" {
 
 provider "zitadel" {
   domain           = var.ZITADEL_LOCATION
-  insecure         = "true"
-  port             = "80"
+  insecure         = "false"
+  port             = "443"
+  insecure_skip_verify_tls = "true"
   jwt_profile_file = "/zitadel_credentials/zitadel-admin-sa.json"
 }
 
